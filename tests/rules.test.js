@@ -48,7 +48,7 @@ test('題目 id 唯一，數量符合規劃', () => {
   const ids = C.categories.flatMap((c) => c.items.map((i) => i.id));
   assert.strictEqual(new Set(ids).size, ids.length);
   const n = Object.fromEntries(C.categories.map((c) => [c.id, c.items.length]));
-  assert.deepStrictEqual(n, { zhuyin: 37, spell: 64, digit: 10, letter: 26, hanzi: 44, word: 40 });
+  assert.deepStrictEqual(n, { zhuyin: 37, spell: 88, digit: 10, letter: 26, hanzi: 56, word: 52 });
   for (const it of Object.values(C.byId)) if (it.pic) assert.ok(new RegExp("\\b" + it.pic + ": svg\\(").test(require('fs').readFileSync(require('path').join(__dirname, '../public/js/pics.js'), 'utf8')), '缺少配圖 ' + it.pic);
 });
 
@@ -169,6 +169,7 @@ test('注音筆畫數符合教育部《國字標準字體筆順學習網》', ()
 });
 
 test('簡單國字筆畫數符合教育部《國字標準字體筆順學習網》', () => {
-  const MOE = '一1二2三3四5五4六4七2八2九2十2上3下3人2入2大3天4小3口3日4目5田5白5山3石5土3工3王4中4木4米6月4火4水4心4手4牛4毛4子3女3力2又2立5文4了2';
+  const MOE = '一1二2三3四5五4六4七2八2九2十2上3下3人2入2大3天4小3口3日4目5田5白5山3石5土3工3王4中4木4米6月4火4水4心4手4牛4毛4子3女3力2又2立5文4了2' +
+    '不4比4少4早6正5左5右5竹6雨8耳6羊6字6';
   for (const [, ch, n] of MOE.matchAll(/(\D)(\d)/g)) assert.strictEqual(TR.strokesOf(ch).length, +n, ch + ' 筆畫數');
 });

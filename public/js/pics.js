@@ -47,6 +47,54 @@
     tree: svg('<path d="M44 66h12v24H44z" fill="#a0673a"/><circle cx="50" cy="38" r="26" fill="#5aa845"/><circle cx="30" cy="54" r="16" fill="#5aa845"/><circle cx="70" cy="54" r="16" fill="#5aa845"/><circle cx="40" cy="36" r="4" fill="#e8553f"/><circle cx="62" cy="48" r="4" fill="#e8553f"/>'),
     van: svg('<path d="M8 32c0-6 4-10 10-10h46l20 20c6 0 8 4 8 10v18H8z" fill="#5aa845"/><path d="M64 26l14 16H64z" fill="#dff1ff"/><rect x="16" y="30" width="38" height="14" rx="2" fill="#dff1ff"/><circle cx="26" cy="72" r="9" fill="' + INK + '"/><circle cx="72" cy="72" r="9" fill="' + INK + '"/>'),
     zebra: svg('<path d="M30 14l6 18M70 14l-6 18" stroke-width="5"/><path d="M50 22c-16 0-24 10-24 26 0 14 4 24 8 32 4 8 10 12 16 12s12-4 16-12c4-8 8-18 8-32 0-16-8-26-24-26z" fill="#fff"/><path d="M28 38h12M28 50h14M30 62h12M72 38H60M72 50H58M70 62H58M44 24l6 10 6-10" stroke-width="5"/><path d="M36 74c0-6 6-8 14-8s14 2 14 8c0 10-6 16-14 16s-14-6-14-16z" fill="#6b5a46"/><circle cx="44" cy="76" r="2.5" fill="#fff" stroke="none"/><circle cx="56" cy="76" r="2.5" fill="#fff" stroke="none"/><circle cx="40" cy="46" r="3.5" fill="' + INK + '"/><circle cx="60" cy="46" r="3.5" fill="' + INK + '"/>'),
+    ape: svg(`
+      <circle cx="20" cy="51" r="11" fill="#a0673a"/><circle cx="80" cy="51" r="11" fill="#a0673a"/>
+      <path d="M22 53c0-19 12-31 28-31 18 0 28 12 28 31 0 20-10 30-28 30S22 73 22 53z" fill="#a0673a"/>
+      <path d="M30 56c-4-18 10-25 20-14 10-11 24-4 20 14 9 16-4 20-20 20S21 72 30 56z" fill="#f4d6a8"/>
+      <circle cx="40" cy="52" r="2.5" fill="${INK}"/><circle cx="60" cy="52" r="2.5" fill="${INK}"/>
+      <path d="M43 64q7 6 14 0"/>`),
+    bat: svg(`
+      <path d="M40 48C30 35 18 31 8 35l4 28q13-9 21 7 7-7 17 6 10-13 17-6 8-16 21-7l4-28c-10-4-22 0-32 13z" fill="#8d5bc8"/>
+      <path d="M38 49v-9l8 7h8l8-7v9c4 12-1 21-12 21S34 61 38 49z" fill="#b698df"/>
+      <path d="M44 56h1m10 0h1" stroke-width="5"/>`),
+    cap: svg(`
+      <path d="M17 60c0-26 14-39 35-39 17 0 28 15 28 39l-19 10-44-4z" fill="#3a8fd6"/>
+      <path d="M54 22c-11 8-15 21-14 36M47 21v-4"/>
+      <path d="M17 61c18 2 40 2 63-1l11 6c0 12-33 18-58 12z" fill="#5fb0f0"/>`),
+    chair: svg(`
+      <path d="M29 53V14h37v40" fill="#f2c230"/><path d="M30 65l-5 24m43-24 5 24" stroke-width="6"/>
+      <rect x="20" y="50" width="60" height="16" rx="5" fill="#a0673a"/><path d="M38 27h19" stroke="#fff6e0"/>`),
+    corn: svg(`
+      <ellipse cx="51" cy="43" rx="21" ry="32" fill="#f2c230"/>
+      <path d="M42 18v40m10-45v49m10-44v39M33 28h36M31 39h40M32 50h38" stroke="#bf7628" stroke-width="2.5"/>
+      <path d="M50 89C25 84 19 58 19 42c20 8 24 23 31 30 5-13 13-27 31-36-2 29-14 45-31 53z" fill="#5aa845"/>`),
+    drum: svg(`
+      <path d="M20 45v29c0 20 60 20 60 0V45z" fill="#e8553f"/>
+      <path d="M22 55l14 29 14-24 14 24 14-29" stroke="#f2c230" stroke-width="5"/>
+      <ellipse cx="50" cy="45" rx="30" ry="12" fill="#fff6e0"/>
+      <path d="M24 15l30 25m23-27L60 35" stroke="#a0673a" stroke-width="5"/><circle cx="54" cy="40" r="4" fill="#a0673a"/>`),
+    hand: svg(`
+      <path d="M35 87c0-10-4-15-11-21L13 54c-5-7 3-13 9-7l11 9V26c0-7 9-7 9 0v18V18c0-7 10-7 10 0v23V21c0-7 10-7 10 0v23V29c0-7 10-7 10 0v34c0 12-9 16-9 24z" fill="#f4d6a8"/>
+      <path d="M33 56q12 0 15 12" stroke="#a0673a"/>`),
+    lamp: svg(`
+      <path d="M50 44v37" stroke-width="7"/><ellipse cx="50" cy="83" rx="23" ry="6" fill="#3a8fd6"/>
+      <path d="M32 17h36l13 33H19z" fill="#f2c230"/><path d="M67 51v14"/><circle cx="67" cy="67" r="3" fill="#a0673a"/>`),
+    pear: svg(`
+      <path d="M50 27c-15 0-14 13-22 25-15 23-4 37 22 37s37-14 22-37c-8-12-7-25-22-25z" fill="#b7ca4d"/>
+      <path d="M50 27q0-9 8-17"/><path d="M54 22q9-14 23-7-7 12-23 7z" fill="#5aa845"/>
+      <path d="M37 58q-6 8-4 14" stroke="#fff6e0"/>`),
+    rain: svg(`
+      <path d="M24 53c-15 0-16-21 1-23 2-15 25-21 35-7 12-4 23 3 23 13 12 4 9 17-3 17z" fill="#dff1ff"/>
+      <path d="M33 65l-7 11m25-9-7 12m25-15-7 11m17 2-7 11m-21-4-4 7" stroke="#3a8fd6" stroke-width="5"/>`),
+    shoe: svg(`
+      <path d="M19 32h21c1 11 9 19 22 22l16 3c10 2 13 7 12 15H12z" fill="#8d5bc8"/>
+      <path d="M12 72h78v9H12z" fill="#fff6e0"/><path d="M45 44l-9 7m16-1-9 8m17-3-8 7" stroke="#fff6e0"/>`),
+    train: svg(`
+      <path d="M17 46h44v25H17z" fill="#e8553f"/><path d="M56 32h30v39H56z" fill="#3a8fd6"/>
+      <path d="M53 32h36M22 44V32h12v12M12 71h78" stroke-width="5"/>
+      <rect x="64" y="40" width="14" height="13" rx="2" fill="#dff1ff"/>
+      <circle cx="28" cy="73" r="9" fill="#f2c230"/><circle cx="68" cy="73" r="11" fill="#f2c230"/>
+      <path d="M27 23q-10-2-7-11" stroke="#91a5b1"/>`),
   };
 
   const ICONS = {
