@@ -9,3 +9,6 @@ Thumbs.db
 .vscode/
 .idea/
 screenshots/
+
+# Netlify CLI 本機連結資料
+.netlify/
