@@ -61,7 +61,7 @@
     "set.speechNote": "写字时念出声音",
     "set.speechNone": "这台设备没有可用的语音",
     "set.hints": "提示动画",
-    "set.hintsNote": "小星星沿着笔画跑",
+    "set.hintsNote": "小手沿着笔画示范怎么写",
     "set.reset": "恢复缺省设置",
     "set.clear": "清除进度与贴纸",
     "set.on": "开",

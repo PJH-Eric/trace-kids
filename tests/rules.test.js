@@ -122,3 +122,42 @@ test('範本自己描一遍一定通過（每個字每一筆）', () => {
     TR.strokesOf(ch).forEach((t, k) => assert.ok(TR.judge(t, t).ok, `${ch} 第 ${k + 1} 筆`));
   }
 });
+
+const LY = require('../public/js/layout.js');
+const overlap = (a, b) => a.x < b.x + b.s - 0.01 && b.x < a.x + a.s - 0.01 && a.y < b.y + b.s - 0.01 && b.y < a.y + a.s - 0.01;
+
+test('國字注音版面：注音直排、聲調在最後一個符號右側、格子不重疊且在畫布內', () => {
+  for (const it of C.categories.find((c) => c.id === 'spell').items) {
+    const L = LY.variantsFor(it)[0];
+    assert.strictEqual(L.kind, 'spell');
+    assert.strictEqual(L.slots.length, it.glyphs.length);
+    L.slots.forEach((s, i) => {
+      assert.ok(s.x >= 0 && s.y >= 0 && s.x + s.s <= L.w + 0.01 && s.y + s.s <= L.h + 0.01, `${it.id} 第 ${i} 格超出`);
+      for (let j = 0; j < i; j++) assert.ok(!overlap(s, L.slots[j]), `${it.id} 第 ${i}、${j} 格重疊`);
+    });
+    const syms = L.slots.filter((s) => !s.tone);
+    for (let i = 1; i < syms.length; i++) assert.ok(syms[i].y > syms[i - 1].y && syms[i].x === syms[0].x, `${it.id} 注音沒有由上往下`);
+    const tone = L.slots.find((s) => s.tone);
+    if (tone) assert.ok(tone.x >= syms[0].x + syms[0].s, `${it.id} 聲調不在右側`);
+  }
+});
+
+test('英文單字版面：一行由左往右；格子夠大時優先一行，太小才換兩行', () => {
+  const it = C.byId['wd-apple'];
+  const [one, two] = LY.variantsFor(it);
+  assert.strictEqual(one.rows, 1);
+  for (let i = 1; i < one.slots.length; i++) assert.ok(one.slots[i].x > one.slots[i - 1].x);
+  assert.strictEqual(two.rows, 2);
+  assert.strictEqual(LY.choose([one, two], 640, 480).layout.rows, 1);   // 平板橫向：一行
+  assert.strictEqual(LY.choose([one, two], 320, 300).layout.rows, 2);   // 手機直向：兩行
+  assert.strictEqual(LY.variantsFor(C.byId['wd-cat']).length, 1);       // 三個字母以內只排一行
+  assert.strictEqual(LY.variantsFor(C.byId['zy-ㄅ'])[0].kind, 'single');
+});
+
+test('格子很小時放寬判定（tolScale），但最多 1.8 倍', () => {
+  const t = TR.strokesOf('一')[0];
+  const off = hand(t, { dy: 17 });
+  assert.ok(!TR.createSession(C.byId['hz-一']).submit(off).ok);
+  assert.ok(TR.createSession(C.byId['hz-一']).submit(off, 1.5).ok);
+  assert.ok(!TR.createSession(C.byId['hz-一']).submit(hand(t, { dy: 40 }), 99).ok);
+});

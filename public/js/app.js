@@ -197,13 +197,15 @@
     if (writerCtx) { writerCtx.writer.destroy(); writerCtx = null; }
 
     const sayBtn = btn('btn-say', [icon('speak'), h('span', { class: 'btn-label' }, t('write.say'))], () => sayItem(it, true), { 'aria-label': t('write.say') });
-    const chips = it.glyphs.length > 1 ? h('div', { class: 'chips', 'aria-hidden': 'true' }, it.glyphs.map((g, i) => h('span', { class: 'chip', 'data-i': i }, g))) : null;
+    const variants = TKLayout.variantsFor(it);
+    const sheet = variants[0].kind !== 'single'; // 所有字同時在畫布上（國字注音、英文單字）
+    const chips = it.glyphs.length > 1 && !sheet ? h('div', { class: 'chips', 'aria-hidden': 'true' }, it.glyphs.map((g, i) => h('span', { class: 'chip', 'data-i': i }, g))) : null;
     const msg = h('p', { class: 'bubble', 'aria-live': 'polite' });
     const dots = h('div', { class: 'stroke-dots', 'aria-hidden': 'true' });
     const stepText = h('p', { class: 'sr-only', 'aria-live': 'polite' });
     const head = h('div', { class: 'w-head' },
       it.pic ? h('span', { class: 'w-pic', html: PICS[it.pic], role: 'img', 'aria-label': t('pic.' + it.pic) }) : null,
-      it.hint ? h('span', { class: 'w-hint', lang: 'zh-Hant' }, it.hint) : null,
+      it.hint && !sheet ? h('span', { class: 'w-hint', lang: 'zh-Hant' }, it.hint) : null,
       h('span', { class: 'w-label' + (/^[a-z0-9]/i.test(it.label) ? ' latin' : '') }, it.label),
       sayBtn);
     const info = h('div', { class: 'w-info' }, head, chips, dots, msg, stepText);
@@ -215,6 +217,7 @@
     $screen.append(wrap);
 
     const writer = TKWriter.create(stage, {
+      variants,
       color: cat.color,
       hints: () => settings.hints,
       onResult,
@@ -247,7 +250,7 @@
         if (res.itemDone) {
           TKSound.play('glyph');
           updateInfo();
-          writer.celebrate(TKTrace.strokesOf(session.glyph), 700, () => showDone());
+          writer.celebrate(TKTrace.strokesOf(session.glyph), 700, () => showDone(), session.gi);
           writer.lock(true);
           return;
         }
@@ -255,6 +258,12 @@
           TKSound.play('glyph');
           const prev = it.glyphs[session.gi - 1];
           say('msg.glyphDone', { ch: prev });
+          if (writer.multi) {
+            // 同一張畫布：剛寫完的字留在格子裡，亮一下就接著寫下一格
+            writer.celebrate(TKTrace.strokesOf(prev), 550, () => { updateInfo(); say('msg.start'); }, session.gi - 1);
+            updateInfo();
+            return;
+          }
           // 先把剛寫完的字留在畫面上，再換下一個字
           const shown = { glyph: prev, strokes: TKTrace.strokesOf(prev), si: TKTrace.strokesOf(prev).length, done: true, gi: session.gi - 1 };
           writer.setSession(shown);
@@ -461,5 +470,8 @@
   buildTools();
   try { history.replaceState({ tk: true, name: 'home', depth: 0 }, ''); } catch (e) { /* 忽略 */ }
   render(true);
-  window.TKApp = { get view() { return view; }, get session() { return writerCtx && writerCtx.session; }, get busy() { return !!(writerCtx && writerCtx.writer.busy); }, t, store };
+  window.TKApp = { get view() { return view; }, get session() { return writerCtx && writerCtx.session; }, get busy() { return !!(writerCtx && writerCtx.writer.busy); },
+    targetPoints: (n) => writerCtx && writerCtx.writer.targetClientPoints(n),
+    unitPx: () => writerCtx && writerCtx.writer.unitPx(),
+    get layout() { return writerCtx && writerCtx.writer.canvas.dataset.layout; }, t, store };
 })();

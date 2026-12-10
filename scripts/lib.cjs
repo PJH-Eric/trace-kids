@@ -33,16 +33,12 @@ async function openPage(browser, url, { width = 1024, height = 768, touch = fals
 /** 依目前 session 的筆畫，用滑鼠描一筆。opts.offset 加偏移、reverse 反著寫。 */
 async function traceStroke(page, { offset = [0, 0], reverse = false } = {}) {
   const info = await page.evaluate(({ reverse }) => {
-    const s = TKApp.session;
-    if (!s || s.done) return null;
-    const c = document.querySelector('.writer-canvas').getBoundingClientRect();
-    let pts = TKPath.resample(s.target, 24);
-    if (reverse) pts = pts.reverse();
-    return { pts, x: c.left, y: c.top, w: c.width };
+    const pts = TKApp.targetPoints(24);
+    if (!pts) return null;
+    return { pts: reverse ? pts.reverse() : pts, u: TKApp.unitPx() };
   }, { reverse });
   if (!info) return false;
-  const k = info.w / 100;
-  const P = info.pts.map(([x, y]) => [info.x + (x + offset[0]) * k, info.y + (y + offset[1]) * k]);
+  const P = info.pts.map(([x, y]) => [x + offset[0] * info.u, y + offset[1] * info.u]);
   await page.mouse.move(P[0][0], P[0][1]);
   await page.mouse.down();
   for (const p of P.slice(1)) await page.mouse.move(p[0], p[1], { steps: 2 });

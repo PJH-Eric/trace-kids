@@ -92,10 +92,11 @@
         for (let i = 0; i < s.gi; i++) n += strokesOf(glyphs[i]).length;
         return n + s.si;
       },
-      /** 送出一筆。回傳 { ok, reason, demo, glyphDone, itemDone }。done 之後的輸入一律忽略。 */
-      submit(user) {
+      /** 送出一筆（座標為該字的格子單位）。tolScale：畫面上格子很小時放寬容許值。
+       *  回傳 { ok, reason, demo, glyphDone, itemDone }。done 之後的輸入一律忽略。 */
+      submit(user, tolScale = 1) {
         if (s.done) return { ok: false, reason: 'done', ignored: true };
-        const r = judge(s.target, user, s.relaxed ? CFG.relaxedTol : CFG.tol);
+        const r = judge(s.target, user, (s.relaxed ? CFG.relaxedTol : CFG.tol) * Math.max(1, Math.min(1.8, tolScale)));
         if (!r.ok) {
           s.fails++; s.mistakes++;
           return { ok: false, reason: r.reason, demo: s.fails === CFG.relaxAfter };
