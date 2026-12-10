@@ -7,6 +7,7 @@
   const zhHant = {
     'app.title': '描描寫字本',
     'app.tagline': '跟著綠點和箭頭，一筆一筆寫寫看',
+    'home.choose': '今天想寫什麼？',
     'cat.zhuyin': '注音符號',
     'cat.spell': '國字注音',
     'cat.digit': '數字',
@@ -29,6 +30,7 @@
     'write.glyph': '第 {n} 個字，共 {total} 個',
     'write.canvas': '描寫區：寫「{ch}」，第 {n} 筆，共 {total} 筆',
     'msg.start': '從綠色圓點開始，跟著箭頭寫',
+    'msg.startNine': '從綠點繞一圈，再往下收尾',
     'msg.next': '很好！接著寫第 {n} 筆',
     'msg.glyphDone': '寫好「{ch}」了！下一個',
     'msg.off': '差一點點，沿著淡淡的線再寫一次',
@@ -91,6 +93,7 @@
   const en = {
     'app.title': 'Trace & Write',
     'app.tagline': 'Follow the green dot and arrows, one stroke at a time',
+    'home.choose': 'What will you write today?',
     'cat.zhuyin': 'Zhuyin',
     'cat.spell': 'Zhuyin Words',
     'cat.digit': 'Numbers',
@@ -113,6 +116,7 @@
     'write.glyph': 'Character {n} of {total}',
     'write.canvas': 'Writing area: write "{ch}", stroke {n} of {total}',
     'msg.start': 'Start at the green dot and follow the arrow',
+    'msg.startNine': 'Start at the green dot, loop, then go down',
     'msg.next': 'Great! Now stroke {n}',
     'msg.glyphDone': '"{ch}" done! Next one',
     'msg.off': 'Almost! Follow the light line again',

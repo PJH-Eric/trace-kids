@@ -6,6 +6,7 @@ const path = require('path');
 const { start, openPage, traceStroke, writeItem, waitReady } = require('./lib.cjs');
 
 const VIEWPORTS = [
+  ['compact-phone-portrait', 320, 568, true], ['compact-phone-landscape', 568, 320, true],
   ['phone-portrait', 375, 667, true], ['phone-landscape', 740, 360, true],
   ['tablet43-portrait', 768, 1024, true], ['tablet43-landscape', 1024, 768, true],
   ['tablet-portrait', 800, 1280, true], ['tablet-landscape', 1280, 800, true],
@@ -25,8 +26,10 @@ const goWrite = (page, cat, item) => page.evaluate(([c, i]) => {
 const STATES = [
   ['home', async (p) => {}],
   ['list-zhuyin', async (p) => { await p.click('.cat-card.c-tomato'); await p.waitForSelector('.tile'); }],
+  ['list-spell', async (p) => { await p.click('.cat-card.c-orange'); await p.waitForSelector('.tile'); }],
   ['list-word', async (p) => { await p.click('.cat-card.c-sun'); await p.waitForSelector('.tile'); }],
   ['write-zhuyin', async (p) => { await goWrite(p, 'zhuyin', 'zy-ㄋ'); await p.waitForSelector('.writer-canvas'); }],
+  ['write-nine', async (p) => { await goWrite(p, 'digit', 'dg-9'); await p.waitForSelector('.writer-canvas'); }],
   ['write-spell', async (p) => { await goWrite(p, 'spell', 'sp-牛'); await p.waitForSelector('.writer-canvas'); await waitReady(p); await traceStroke(p); await waitReady(p); await traceStroke(p, { reverse: true }); }],
   ['write-word', async (p) => { await goWrite(p, 'word', 'wd-apple'); await p.waitForSelector('.writer-canvas'); }],
   ['write-letter', async (p) => { await goWrite(p, 'letter', 'lt-G'); await p.waitForSelector('.writer-canvas'); }],
@@ -68,13 +71,23 @@ function checks() {
   if (cv && !inModal) {
     const r = cv.getBoundingClientRect();
     if (r.width < 220) issues.push('畫布太小 ' + Math.round(r.width));
+    if (r.left < 0 || r.top < 0 || r.right > W || r.bottom > H) issues.push('畫布超出畫面');
     for (const sel of ['.w-info', '.w-tools']) {
       const o = document.querySelector(sel).getBoundingClientRect();
       if (!(o.right <= r.left || o.left >= r.right || o.bottom <= r.top || o.top >= r.bottom)) issues.push('畫布與 ' + sel + ' 重疊');
     }
   }
+  document.querySelectorAll('.tile-glyph').forEach((el) => {
+    const tile = el.closest('.tile').getBoundingClientRect(), glyph = el.getBoundingClientRect();
+    if (glyph.left < tile.left || glyph.right > tile.right) issues.push('題目文字超出卡片 ' + el.textContent);
+  });
   const m = document.querySelector('#layer .modal-back:last-child .modal');
-  if (m) { const r = m.getBoundingClientRect(); if (r.top < -1 || r.bottom > H + 1 || r.left < -1 || r.right > W + 1) issues.push('Modal 超出畫面'); }
+  if (m) {
+    const r = m.getBoundingClientRect();
+    if (r.top < -1 || r.bottom > H + 1 || r.left < -1 || r.right > W + 1) issues.push('Modal 超出畫面');
+    const tools = document.querySelector('body.tools-up .tb-tools');
+    if (tools && r.top < tools.getBoundingClientRect().bottom) issues.push('Modal 與頂列按鈕重疊');
+  }
   // 捲動區：有溢出時捲軸要出現
   document.querySelectorAll('.sa').forEach((sa) => {
     const v = sa.querySelector(':scope > .sa-view');
@@ -90,7 +103,7 @@ function checks() {
   for (const lang of LANGS) {
     for (const [vname, w, h, touch] of VIEWPORTS) {
       for (const [sname, act] of STATES) {
-        const { page, ctx, errors } = await openPage(env.browser, env.url, { width: w, height: h, touch: false, lang, storage: { 'traceKids.v1.progress': PROGRESS } });
+        const { page, ctx, errors } = await openPage(env.browser, env.url, { width: w, height: h, touch, lang, storage: { 'traceKids.v1.progress': PROGRESS } });
         try {
           await act(page);
           await page.waitForTimeout(150);

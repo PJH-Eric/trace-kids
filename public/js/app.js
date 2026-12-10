@@ -157,7 +157,11 @@
     });
     const total = Object.keys(prog.items).length;
     const body = h('div', { class: 'home' },
-      h('p', { class: 'tagline' }, t('app.tagline')),
+      h('section', { class: 'home-intro' },
+        h('div', { class: 'intro-copy' },
+          h('h2', {}, t('home.choose')),
+          h('p', { class: 'tagline' }, t('app.tagline'))),
+        h('span', { class: 'intro-paper', 'aria-hidden': 'true' }, 'ㄅ')),
       h('div', { class: 'cat-grid' }, cards),
       h('div', { class: 'home-row' },
         btn('btn-book', [icon('book'), h('span', {}, t('home.book')), h('span', { class: 'pill' }, t('home.stickers', { n: total }))], () => go({ name: 'book' })),
@@ -181,9 +185,11 @@
       ], () => go({ name: 'write', cat: cat.id, item: it.id }),
       { 'aria-label': r ? t('list.item', { label: itemName(it), stars: r.best }) : t('list.itemNew', { label: itemName(it) }) });
     });
-    const body = h('div', { class: 'list' },
-      h('p', { class: 'list-sum' }, t('list.done', p)),
-      h('div', { class: 'tile-grid' + (cat.id === 'word' || cat.id === 'spell' ? ' wide' : '') }, tiles));
+    const body = h('div', { class: 'list c-' + cat.color },
+      h('div', { class: 'list-progress' },
+        h('p', { class: 'list-sum' }, t('list.done', p)),
+        h('span', { class: 'cat-meter', 'aria-hidden': 'true' }, h('span', { style: `width:${p.done / p.total * 100}%` }))),
+      h('div', { class: 'tile-grid tile-grid-' + cat.id }, tiles));
     $screen.append(scrollArea(body, 'fill'));
   }
 
@@ -191,6 +197,7 @@
   function renderWrite(fresh) {
     const it = C.byId[view.item];
     const cat = catOf(it.cat);
+    const startHint = it.id === 'dg-9' ? 'msg.startNine' : 'msg.start';
     setTop(t(cat.titleKey), { label: t('write.back'), go: back });
     let session, runId, prevMsg = null;
     if (writerCtx && writerCtx.item === it && !fresh) { session = writerCtx.session; runId = writerCtx.runId; prevMsg = writerCtx.msgKey; }
@@ -223,7 +230,7 @@
       hints: () => settings.hints,
       onResult,
       onStart: () => stage.classList.remove('shake'),
-      onDemoEnd: () => { say('msg.start'); syncButtons(); },
+      onDemoEnd: () => { say(startHint); syncButtons(); },
     });
     writer.setSession(session);
     writerCtx = { item: it, session, writer, runId, msg, chips, dots, stepText, stage, sayBtn, demoBtn, redoBtn, msgKey: null };
@@ -297,7 +304,7 @@
     writerCtx.say = say; writerCtx.updateInfo = updateInfo;
 
     if (session.done) { updateInfo(); say('done.title'); }
-    else { updateInfo(); if (prevMsg) say(prevMsg[0], prevMsg[1]); else say('msg.start'); }
+    else { updateInfo(); if (prevMsg) say(prevMsg[0], prevMsg[1]); else say(startHint); }
     sayBtn.hidden = !canSay(it);
     if (fresh) {
       if (!store.seenHelp()) { store.markHelp(); setTimeout(openHelp, 250); }

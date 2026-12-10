@@ -192,7 +192,8 @@
         const len = P.length(cur);
         line(cur, 13 * Math.sqrt(gs), HALO);
         dash([2.6 * gs, 2.6 * gs]); line(cur, 1.4 * gs, GUIDE); dash([]);
-        const step = 26 * Math.max(1, gs * 0.7);
+        // 9 的起點與圈尾很接近，拉開方向箭頭以免在交會處擠在一起。
+        const step = (glyphAt(i) === '9' ? 50 : 26) * Math.max(1, gs * 0.7);
         if (len > 14) {
           for (let d = step; d < len - 10; d += step) { const p = pointAt(cur, d / len); chevron(p.x, p.y, p.a, 2.2 * gs, GUIDE); }
           const e = pointAt(cur, 1); chevron(e.x, e.y, e.a, 3.4 * gs, '#a3824a');
