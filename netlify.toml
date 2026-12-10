@@ -1,0 +1,4 @@
+# Netlify：純靜態網站，不需要建置
+[build]
+  publish = "public"
+  command = ""

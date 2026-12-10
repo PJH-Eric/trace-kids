@@ -59,7 +59,7 @@ npm run gen:hans
 ## 專案結構
 
 ```
-public/            靜態網站（可直接部署到任何靜態主機，例如 GitHub Pages）
+public/            靜態網站（可直接部署到任何靜態主機，例如 Netlify）
   js/path.js       路徑解析與取樣
   js/glyphs.js     每個字的筆順中心線（0～100 格子座標）
                    注音的筆畫數、筆順與起筆方向參照教育部《國字標準字體筆順學習網》，線條為自行繪製
@@ -74,7 +74,11 @@ tests/             單元測試
 
 ## 部署
 
-`public/` 是完整的靜態網站，不需要建置與環境變數。推到 GitHub 後，`.github/workflows/deploy-pages.yml` 會把 `public/` 發佈到 GitHub Pages（需在 repository 設定把 Pages 來源設為 GitHub Actions）。
+`public/` 是完整的靜態網站，不需要建置與環境變數。正式網址：https://trace-kids-writing.netlify.app
+
+Netlify 站台連動 GitHub repository 的 `main` 分支，push 後會依 `netlify.toml` 自動把 `public/` 發佈上線；開 PR 時會產生預覽網址。
+
+手動部署（不經 GitHub）：`netlify deploy --dir public --prod --site-name trace-kids-writing`
 
 ## 素材
 
