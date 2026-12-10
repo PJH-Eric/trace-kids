@@ -337,3 +337,22 @@ body.tools-up .tb-tools { position: relative; z-index: 60; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
+
+/* 單字列表：字級一致 */
+.tile-grid.wide .tile-glyph { font-size: 34px; }
+.tile-grid.wide .tile-glyph .tile-hint { font-size: 40px; }
+
+/* 矮的橫向畫面：結算改左右兩欄，按鈕不必捲動就看得到 */
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .modal:has(.finish) { width: min(720px, 100%); }
+  .finish { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; column-gap: 18px; row-gap: 4px; align-items: center; padding: 12px 16px 14px; }
+  .finish > :not(.done-actions) { grid-column: 1; justify-self: center; }
+  .finish .done-actions { grid-column: 2; grid-row: 1 / span 6; grid-template-columns: 1fr; margin: 0; gap: 8px; }
+  .finish .done-actions .btn { min-height: 48px; }
+  .done-title { font-size: 26px !important; }
+  .done-glyph { font-size: 38px; }
+  .big-star svg { width: 42px; height: 42px; }
+  .finish .sticker { --s: 54px; }
+  .finish .sticker-glyph { font-size: 28px; }
+  .done-sticker { font-size: 16px; margin: 0; }
+}
