@@ -167,3 +167,8 @@ test('注音筆畫數符合教育部《國字標準字體筆順學習網》', ()
   const MOE = 'ㄅ1ㄆ2ㄇ2ㄈ2ㄉ2ㄊ3ㄋ1ㄌ2ㄍ2ㄎ2ㄏ2ㄐ2ㄑ1ㄒ2ㄓ4ㄔ3ㄕ3ㄖ4ㄗ2ㄘ2ㄙ2ㄚ3ㄛ2ㄜ2ㄝ3ㄞ3ㄟ1ㄠ3ㄡ2ㄢ2ㄣ1ㄤ3ㄥ1ㄦ2ㄧ1ㄨ2ㄩ2';
   for (const [, ch, n] of MOE.matchAll(/(\D)(\d)/g)) assert.strictEqual(TR.strokesOf(ch).length, +n, ch + ' 筆畫數');
 });
+
+test('簡單國字筆畫數符合教育部《國字標準字體筆順學習網》', () => {
+  const MOE = '一1二2三3四5五4六4七2八2九2十2上3下3人2入2大3天4小3口3日4目5田5白5山3石5土3工3王4中4木4米6月4火4水4心4手4牛4毛4子3女3力2又2立5文4了2';
+  for (const [, ch, n] of MOE.matchAll(/(\D)(\d)/g)) assert.strictEqual(TR.strokesOf(ch).length, +n, ch + ' 筆畫數');
+});
