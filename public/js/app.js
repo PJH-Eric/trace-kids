@@ -202,7 +202,7 @@
     let session, runId, prevMsg = null;
     if (writerCtx && writerCtx.item === it && !fresh) { session = writerCtx.session; runId = writerCtx.runId; prevMsg = writerCtx.msgKey; }
     else { session = TKTrace.createSession(it); runId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
-    if (writerCtx) { writerCtx.writer.destroy(); writerCtx = null; }
+    if (writerCtx) { writerCtx.writer.destroy(); writerCtx = null; TKSpeech.stop(); }
 
     const sayBtn = btn('btn-say', [icon('speak'), h('span', { class: 'btn-label' }, t('write.say'))], () => sayItem(it, true), { 'aria-label': t('write.say') });
     const variants = TKLayout.variantsFor(it);
@@ -313,15 +313,15 @@
   }
 
   function sayParts(it) {
-    const s = it.say;
-    if (it.cat === 'digit' && lang === 'en') return { text: s.en, lang: 'en-US' };
-    return { text: s.text, lang: s.lang === 'zh-TW' && lang === 'zh-Hans' ? 'zh-CN' : s.lang };
+    if (it.cat === 'digit' && lang === 'en') return { text: it.say.en, lang: 'en-US' };
+    if (it.cat === 'digit' && lang === 'zh-Hans') return { text: it.say.text, lang: 'zh-CN' };
+    return it.say;
   }
-  function canSay(it) { return settings.speech && TKSpeech.can(sayParts(it).lang); }
+  function canSay(it) { return settings.speech && TKSpeech.can(sayParts(it)); }
   function sayItem(it, manual) {
     if (!settings.speech) return;
-    const p = sayParts(it);
-    if (!TKSpeech.speak(p.text, p.lang) && manual) toast(t('set.speechNone'));
+    const report = manual ? () => toast(t('write.speechError')) : undefined;
+    if (!TKSpeech.speak(sayParts(it), report)) report?.();
   }
   TKSpeech.onChange(() => { if (writerCtx) writerCtx.sayBtn.hidden = !canSay(writerCtx.item); });
 
@@ -351,7 +351,8 @@
     TKSound.play('done');
     if (stars === 3) setTimeout(confetti, 200);
     for (let i = 0; i < stars; i++) setTimeout(() => TKSound.play('star'), 500 + i * 250);
-    setTimeout(() => sayItem(it, false), 400);
+    const completedWriter = writerCtx;
+    setTimeout(() => { if (writerCtx === completedWriter) sayItem(it, false); }, 400);
     doneModal = openModal(scrollArea(panel, 'modal-scroll'), { labelledBy: titleId, initial: next ? '[data-act="next"]' : '[data-act="again"]', sticky: true, noHistory: true, cls: 'done-back', onClose: () => { doneModal = null; } });
   }
   /* 三顆星：灑一陣蠟筆彩紙（減少動態時不播） */
@@ -433,7 +434,15 @@
     const music = slider({ value: settings.music, label: t('set.volume', { name: t('set.music') }), onChange: (v) => { settings.music = v; save(); } });
     const sfx = slider({ value: settings.sfx, label: t('set.volume', { name: t('set.sfx') }), onChange: (v) => { settings.sfx = v; save(); TKSound.play('tap'); } });
     const speechOk = TKSpeech.supported;
-    const sp = toggle({ checked: settings.speech && speechOk, label: t('set.speech'), disabled: !speechOk, onChange: (v) => { settings.speech = v; save(); if (writerCtx) writerCtx.sayBtn.hidden = !canSay(writerCtx.item); } });
+    const sp = toggle({ checked: settings.speech && speechOk, label: t('set.speech'), disabled: !speechOk, onChange: (v) => {
+      settings.speech = v;
+      if (!v) TKSpeech.stop();
+      save();
+      if (writerCtx) writerCtx.sayBtn.hidden = !canSay(writerCtx.item);
+    } });
+    const speechNote = speechOk ? [t('set.speechNote') + ' ',
+      h('a', { href: 'audio/zhuyin/NOTICE.txt', target: '_blank', rel: 'noopener' }, t('set.zhuyinSource')),
+    ] : t('set.speechNone');
     const hi = toggle({ checked: settings.hints, label: t('set.hints'), onChange: (v) => { settings.hints = v; save(); } });
     const row = (label, note, ctrl, key) => h('div', { class: 'set-row', 'data-set': key }, h('div', { class: 'set-text' }, h('span', { class: 'set-name' }, label), note ? h('span', { class: 'set-note' }, note) : null), ctrl);
     return h('div', { class: 'settings' },
@@ -442,7 +451,7 @@
         h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('set.close'), onclick: () => closeModal(), html: ICONS.close })),
       row(t('set.music'), null, music, 'music'),
       row(t('set.sfx'), null, sfx, 'sfx'),
-      row(t('set.speech'), speechOk ? t('set.speechNote') : t('set.speechNone'), sp, 'speech'),
+      row(t('set.speech'), speechNote, sp, 'speech'),
       row(t('set.hints'), t('set.hintsNote'), hi, 'hints'),
       h('div', { class: 'set-actions' },
         btn('btn-soft', t('set.reset'), () => {

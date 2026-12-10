@@ -7,14 +7,8 @@
   'use strict';
   const CONTENT_VERSION = 1;
 
-  /* 注音符號：朗讀時用同音的字，讓語音引擎唸出正確的音 */
-  const ZHUYIN = [
-    ['ㄅ', '玻'], ['ㄆ', '坡'], ['ㄇ', '摸'], ['ㄈ', '佛'], ['ㄉ', '得'], ['ㄊ', '特'], ['ㄋ', '訥'], ['ㄌ', '勒'],
-    ['ㄍ', '哥'], ['ㄎ', '科'], ['ㄏ', '喝'], ['ㄐ', '基'], ['ㄑ', '欺'], ['ㄒ', '希'], ['ㄓ', '知'], ['ㄔ', '吃'],
-    ['ㄕ', '詩'], ['ㄖ', '日'], ['ㄗ', '資'], ['ㄘ', '疵'], ['ㄙ', '思'], ['ㄧ', '衣'], ['ㄨ', '屋'], ['ㄩ', '迂'],
-    ['ㄚ', '啊'], ['ㄛ', '喔'], ['ㄜ', '鵝'], ['ㄝ', '誒'], ['ㄞ', '哀'], ['ㄟ', '欸'], ['ㄠ', '凹'], ['ㄡ', '歐'],
-    ['ㄢ', '安'], ['ㄣ', '恩'], ['ㄤ', '骯'], ['ㄥ', '鞥'], ['ㄦ', '兒'],
-  ];
+  /* 注音讀音採教育部錄音，檔名是對應符號的 Unicode 碼位。 */
+  const ZHUYIN = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ';
 
   /* 國字注音：小一國語常見字（依主題）。只描注音，國字為參考，所有語系都顯示正體字。 */
   const SPELL = [
@@ -43,6 +37,12 @@
 
   const HANZI = '一二三四五六七八九十上下人入大天小口日目田白山石土工王中木米月火水心手牛毛子女力又立文了' +
     '不比少早正左右竹雨耳羊字';
+  /* 短詞讓合成引擎依題目預期的意思選讀音，避免把多音字單獨猜音。 */
+  const READING_WORDS = {
+    姊: '姊妹', 奶: '牛奶', 好: '你好', 地: '土地', 喝: '喝水', 看: '看見',
+    中: '中間', 少: '少量', 正: '正確', 了: '好了',
+  };
+  const mandarin = (c) => ({ text: READING_WORDS[c] || c, lang: 'zh-TW' });
   const DIGIT_ZH = '零一二三四五六七八九';
   const DIGIT_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
   const WORDS = ['apple', 'ball', 'cat', 'dog', 'egg', 'fish', 'hat', 'sun', 'cup', 'bee',
@@ -54,11 +54,13 @@
   const categories = [
     {
       id: 'zhuyin', titleKey: 'cat.zhuyin', color: 'tomato', sample: 'ㄅ',
-      items: ZHUYIN.map(([g, r]) => ({ id: 'zy-' + g, label: g, glyphs: [g], say: { text: r, lang: 'zh-TW' } })),
+      items: [...ZHUYIN].map((g) => ({
+        id: 'zy-' + g, label: g, glyphs: [g], say: { clip: `audio/zhuyin/${g.codePointAt(0).toString(16)}.mp3` },
+      })),
     },
     {
       id: 'spell', titleKey: 'cat.spell', color: 'orange', sample: 'ㄅㄚˋ',
-      items: SPELL.map(([c, zy]) => ({ id: 'sp-' + c, label: zy, hint: c, glyphs: [...zy], say: { text: c, lang: 'zh-TW' } })),
+      items: SPELL.map(([c, zy]) => ({ id: 'sp-' + c, label: zy, hint: c, glyphs: [...zy], say: mandarin(c) })),
     },
     {
       id: 'digit', titleKey: 'cat.digit', color: 'leaf', sample: '123',
@@ -70,7 +72,7 @@
     },
     {
       id: 'hanzi', titleKey: 'cat.hanzi', color: 'grape', sample: '一二三',
-      items: [...HANZI].map((c) => ({ id: 'hz-' + c, label: c, glyphs: [c], say: { text: c, lang: 'zh-TW' } })),
+      items: [...HANZI].map((c) => ({ id: 'hz-' + c, label: c, glyphs: [c], say: mandarin(c) })),
     },
     {
       id: 'word', titleKey: 'cat.word', color: 'sun', sample: 'apple',

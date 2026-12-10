@@ -1,6 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
 const P = require('../public/js/path.js');
 const G = require('../public/js/glyphs.js');
 const C = require('../public/js/content.js');
@@ -49,7 +51,17 @@ test('題目 id 唯一，數量符合規劃', () => {
   assert.strictEqual(new Set(ids).size, ids.length);
   const n = Object.fromEntries(C.categories.map((c) => [c.id, c.items.length]));
   assert.deepStrictEqual(n, { zhuyin: 37, spell: 88, digit: 10, letter: 26, hanzi: 56, word: 52 });
-  for (const it of Object.values(C.byId)) if (it.pic) assert.ok(new RegExp("\\b" + it.pic + ": svg\\(").test(require('fs').readFileSync(require('path').join(__dirname, '../public/js/pics.js'), 'utf8')), '缺少配圖 ' + it.pic);
+  const pics = fs.readFileSync(path.join(__dirname, '../public/js/pics.js'), 'utf8');
+  for (const it of Object.values(C.byId)) if (it.pic) assert.ok(new RegExp("\\b" + it.pic + ": svg\\(").test(pics), '缺少配圖 ' + it.pic);
+});
+
+test('37 個注音符號各自對應隨網站發佈的錄音', () => {
+  const items = C.categories.find((cat) => cat.id === 'zhuyin').items;
+  for (const { label, say } of items) {
+    const code = label.codePointAt(0).toString(16);
+    assert.strictEqual(say.clip, `audio/zhuyin/${code}.mp3`);
+    assert.ok(fs.statSync(path.join(__dirname, '../public', say.clip)).size > 0, `${label} 缺少音檔`);
+  }
 });
 
 test('判定：沿著寫、稍微抖動、偏一點都算過', () => {

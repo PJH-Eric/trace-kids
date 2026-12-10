@@ -1,0 +1,14 @@
+注音符號錄音 / Zhuyin recordings
+
+中華民國教育部《國語注音符號手冊》（數位版，2017）
+Ministry of Education, R.O.C. (Taiwan), The Manual of the Phonetic Symbols of Mandarin Chinese (digital edition, 2017).
+https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/deploy/index.html
+
+原始素材 / Original materials
+https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/deploy/bopomofo_materials_20170213.zip
+
+錄音採 Creative Commons Attribution 4.0 International (CC BY 4.0) 授權。
+https://creativecommons.org/licenses/by/4.0/
+
+錄音已轉為單聲道 MP3，並以各符號的 Unicode 碼位命名。
+The recordings were downmixed to mono, encoded as MP3, and named using each symbol's Unicode code point.
