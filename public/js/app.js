@@ -152,7 +152,7 @@
         h('span', { class: 'cat-sample' + (sample.length > 2 ? ' long' : '') + (/^[a-z0-9]/i.test(sample) ? ' latin' : ''), 'aria-hidden': 'true' }, sample),
         h('span', { class: 'cat-name' }, t(cat.titleKey)),
         h('span', { class: 'cat-meter', 'aria-hidden': 'true' }, h('span', { style: `width:${p.done / p.total * 100}%` })),
-        h('span', { class: 'cat-count' }, t('home.progress', p)),
+        h('span', { class: 'cat-count' }, h('span', {}, t('home.progress', p)), h('span', { class: 'cat-stars', html: star(true) + '<b>' + p.stars + '</b>' })),
       ], () => go({ name: 'list', cat: cat.id }), { 'aria-label': `${t(cat.titleKey)} ${t('home.progress', p)}` });
     });
     const total = Object.keys(prog.items).length;
@@ -177,6 +177,7 @@
           it.hint ? h('span', { class: 'tile-hint' }, it.hint) : null, it.label),
         it.pic ? h('span', { class: 'tile-pic', html: PICS[it.pic] }) : null,
         starsRow(r ? r.best : 0, 'sm'),
+        r ? h('span', { class: 'tile-badge', html: ICONS.check }) : null,
       ], () => go({ name: 'write', cat: cat.id, item: it.id }),
       { 'aria-label': r ? t('list.item', { label: itemName(it), stars: r.best }) : t('list.itemNew', { label: itemName(it) }) });
     });
@@ -213,7 +214,7 @@
     const demoBtn = btn('btn-tool c-' + cat.color, [icon('demo'), h('span', {}, t('write.demo'))], () => doDemo());
     const redoBtn = btn('btn-tool', [icon('redo'), h('span', {}, t('write.redo'))], () => doRedo());
     const tools = h('div', { class: 'w-tools' }, demoBtn, redoBtn);
-    const wrap = h('div', { class: 'write c-' + cat.color }, info, stage, tools);
+    const wrap = h('div', { class: 'write c-' + cat.color + ' layout-' + variants[0].kind }, info, stage, tools);
     $screen.append(wrap);
 
     const writer = TKWriter.create(stage, {
@@ -341,9 +342,23 @@
         btn('btn-soft', t('done.list'), () => { closeDoneThen(back); }, { 'data-act': 'list' }),
         btn('btn-soft', t('done.home'), () => { closeDoneThen(home); }, { 'data-act': 'home' })));
     TKSound.play('done');
+    if (stars === 3) setTimeout(confetti, 200);
     for (let i = 0; i < stars; i++) setTimeout(() => TKSound.play('star'), 500 + i * 250);
     setTimeout(() => sayItem(it, false), 400);
     doneModal = openModal(scrollArea(panel, 'modal-scroll'), { labelledBy: titleId, initial: next ? '[data-act="next"]' : '[data-act="again"]', sticky: true, noHistory: true, cls: 'done-back', onClose: () => { doneModal = null; } });
+  }
+  /* 三顆星：灑一陣蠟筆彩紙（減少動態時不播） */
+  function confetti() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const host = document.querySelector('.done-back');
+    if (!host) return;
+    const box = h('div', { class: 'confetti', 'aria-hidden': 'true' });
+    const cols = ['#e8553f', '#ef8a1c', '#4f9e3c', '#2f84cf', '#8d5bc8', '#f2c230'];
+    for (let i = 0; i < 28; i++) {
+      box.append(h('i', { style: `left:${(i * 37) % 100}%;background:${cols[i % 6]};--r:${(i * 53) % 360}deg;--d:${(i % 7) * 0.08}s;--x:${((i * 29) % 40) - 20}px` }));
+    }
+    host.append(box);
+    setTimeout(() => box.remove(), 2200);
   }
   function closeDoneThen(fn) {
     if (doneModal) { const m = doneModal; doneModal = null; closeModal(m); }

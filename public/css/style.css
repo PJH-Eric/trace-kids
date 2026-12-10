@@ -356,3 +356,69 @@ body.tools-up .tb-tools { position: relative; z-index: 60; }
   .finish .sticker-glyph { font-size: 28px; }
   .done-sticker { font-size: 16px; margin: 0; }
 }
+
+
+/* ===================== 美化 ===================== */
+/* 分類深色（文字用，對比足夠） */
+.c-tomato { --cat-ink: #c8402b; } .c-orange { --cat-ink: #c26508; } .c-leaf { --cat-ink: #3b7f2c; }
+.c-sky { --cat-ink: #2369ad; } .c-grape { --cat-ink: #7442ad; } .c-sun { --cat-ink: #9a7000; }
+
+/* 首頁：卡片撐滿可用高度、範例字用分類色、星星數 */
+.home { min-height: 100%; display: flex; flex-direction: column; }
+.home .cat-grid { flex: 1; align-content: center; }
+.cat-card { transition: transform .12s, box-shadow .12s, background .15s; }
+@media (hover: hover) { .cat-card:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 8px 0 var(--ink); } }
+.cat-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.cat-sample { color: var(--cat-ink); }
+.cat-card:nth-child(odd) .cat-sample { transform: rotate(-2deg); }
+.cat-card:nth-child(even) .cat-sample { transform: rotate(1.5deg); }
+.cat-count { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cat-stars { display: inline-flex; align-items: center; gap: 3px; color: var(--ink); }
+.cat-stars svg { width: 18px; height: 18px; }
+@media (min-height: 860px) and (min-width: 900px) { .cat-sample { width: min(100%, 180px); font-size: 84px; } .cat-sample.long { font-size: 52px; } }
+
+/* 列表：寫過的打勾貼紙角標 */
+.tile { position: relative; }
+.tile-badge { position: absolute; bottom: 10px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--cat); border: 3px solid var(--ink); padding: 3px; transform: rotate(8deg); }
+.tile-badge svg { width: 100%; height: 100%; }
+.tile-badge svg path { stroke: #fff; }
+.tile .tile-glyph { color: var(--ink); }
+.tile.got .tile-glyph { color: var(--cat-ink); }
+
+/* 描寫：畫布像貼在桌上的練習紙 */
+.sheet { position: relative; }
+.sheet::before, .sheet::after {
+  content: ""; position: absolute; top: -11px; width: 76px; height: 24px; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 6px, transparent 6px 12px), var(--tape, #f2c230);
+  opacity: .78; border-radius: 2px; box-shadow: 0 1px 2px rgba(61,47,34,.2);
+}
+.sheet::before { left: 14px; transform: rotate(-7deg); --tape: var(--cat); }
+.sheet::after { right: 14px; transform: rotate(6deg); --tape: #9cc3e4; }
+.w-stage { padding: 12px 8px 8px; }
+.writer-canvas { box-shadow: 0 6px 0 var(--ink); }
+.bubble { position: relative; }
+.w-label { color: var(--cat-ink); }
+
+/* 橫向：右側資訊與按鈕一起置中 */
+@media (min-aspect-ratio: 5/4) {
+  .write { grid-template-areas: "stage ." "stage info" "stage tools" "stage ."; grid-template-rows: 1fr auto auto 1fr; row-gap: 18px; }
+  .w-tools { width: 100%; max-width: 360px; justify-self: center; }
+  /* 英文單字：畫布很扁，改上下排列用滿寬度 */
+  .write.layout-word { grid-template-areas: "info" "stage" "tools"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; row-gap: 10px; }
+  .write.layout-word .w-info { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+  .write.layout-word .w-tools { flex-direction: row; max-width: none; }
+  .write.layout-word .w-tools .btn-tool { min-width: 180px; }
+}
+
+/* 完成：蠟筆彩紙 */
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.confetti i { position: absolute; top: -20px; width: 10px; height: 18px; border: 2px solid var(--ink); border-radius: 3px; animation: fall 1.8s ease-in var(--d) forwards; }
+@keyframes fall { to { transform: translate(var(--x), 110vh) rotate(calc(var(--r) + 540deg)); } }
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .write { row-gap: 6px; }
+  .w-tools { flex-direction: row !important; gap: 8px; }
+  .w-tools .btn-tool { flex: 1; min-width: 0; font-size: 17px; padding: 6px 10px; }
+  .w-info { gap: 4px; }
+  .stroke-dots .dot { width: 12px; height: 12px; }
+  .w-stage { padding: 10px 6px 6px; }
+}

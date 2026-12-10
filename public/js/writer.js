@@ -16,7 +16,10 @@
     canvas.className = 'writer-canvas';
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'img');
-    host.append(canvas);
+    const sheetEl = document.createElement('div');
+    sheetEl.className = 'sheet';
+    sheetEl.append(canvas);
+    host.append(sheetEl);
     const ctx = canvas.getContext('2d');
     const reduce = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -34,8 +37,9 @@
     const multi = () => L.kind !== 'single';
 
     function resize() {
-      const r = host.getBoundingClientRect();
-      if (r.width < 10 || r.height < 10) return;
+      const r0 = host.getBoundingClientRect();
+      if (r0.width < 10 || r0.height < 10) return;
+      const r = { width: r0.width - 16, height: r0.height - 20 }; // 留給外框陰影與紙膠帶
       const pick = TKLayout.choose(variants, r.width, r.height);
       dpr = Math.min(3, root.devicePixelRatio || 1);
       const w = Math.floor(pick.layout.w * pick.k), h = Math.floor(pick.layout.h * pick.k);
