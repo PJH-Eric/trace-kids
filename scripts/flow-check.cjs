@@ -163,7 +163,7 @@ const msg = (page) => page.$eval('.bubble', (e) => e.textContent);
     await page.focus('.tab[aria-selected="true"]');
     await page.keyboard.press('ArrowRight');
     assert.strictEqual(await page.$eval('.tab[aria-selected="true"]', (b) => b.dataset.id), 'spell');
-    assert.strictEqual(await page.$$eval('.slot', (s) => s.length), 16);
+    assert.strictEqual(await page.$$eval('.slot', (s) => s.length), await page.evaluate(() => TKContent.categories.find((c) => c.id === 'spell').items.length));
   });
 
   await step('儲存被擋時仍可遊玩並提示未保存', async () => {
