@@ -62,6 +62,7 @@ npm run gen:hans
 public/            靜態網站（可直接部署到任何靜態主機，例如 GitHub Pages）
   js/path.js       路徑解析與取樣
   js/glyphs.js     每個字的筆順中心線（0～100 格子座標）
+                   注音的筆畫數、筆順與起筆方向參照教育部《國字標準字體筆順學習網》，線條為自行繪製
   js/content.js    分類與題目（id 一經發佈不改）
   js/trace.js      判定與練習流程（純邏輯，Node 測試共用）
   js/writer.js     描寫畫布

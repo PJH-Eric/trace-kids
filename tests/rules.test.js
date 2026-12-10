@@ -162,3 +162,8 @@ test('格子很小時放寬判定（tolScale），但最多 1.8 倍', () => {
   assert.ok(TR.createSession(C.byId['hz-一']).submit(off, 1.5).ok);
   assert.ok(!TR.createSession(C.byId['hz-一']).submit(hand(t, { dy: 40 }), 99).ok);
 });
+
+test('注音筆畫數符合教育部《國字標準字體筆順學習網》', () => {
+  const MOE = 'ㄅ1ㄆ2ㄇ2ㄈ2ㄉ2ㄊ3ㄋ1ㄌ2ㄍ2ㄎ2ㄏ2ㄐ2ㄑ1ㄒ2ㄓ4ㄔ3ㄕ3ㄖ4ㄗ2ㄘ2ㄙ2ㄚ3ㄛ2ㄜ2ㄝ3ㄞ3ㄟ1ㄠ3ㄡ2ㄢ2ㄣ1ㄤ3ㄥ1ㄦ2ㄧ1ㄨ2ㄩ2';
+  for (const [, ch, n] of MOE.matchAll(/(\D)(\d)/g)) assert.strictEqual(TR.strokesOf(ch).length, +n, ch + ' 筆畫數');
+});
