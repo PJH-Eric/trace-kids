@@ -1,0 +1,12 @@
+{
+  "name": "描描寫字本",
+  "short_name": "描描寫字",
+  "description": "給幼兒園小朋友的引導式描寫小遊戲",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf5e6",
+  "theme_color": "#fbf5e6",
+  "lang": "zh-Hant",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
