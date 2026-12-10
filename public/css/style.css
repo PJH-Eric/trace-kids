@@ -276,7 +276,7 @@ body.tools-up .tb-tools { position: relative; z-index: 60; }
 .done-line.strong { color: var(--ink); font-size: 19px; }
 .done-sticker { margin: 4px 0; display: flex; align-items: center; gap: 12px; font-size: 20px; }
 .done-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 10px; }
-.done-actions [data-act="next"] { grid-column: 1 / -1; }
+.done-actions [data-act="next"], .done-actions [data-act="home"] { grid-column: 1 / -1; }
 @media (max-width: 380px) { .done-actions { grid-template-columns: 1fr; } }
 
 /* 貼紙 */
@@ -396,7 +396,7 @@ body.tools-up .tb-tools { position: relative; z-index: 60; }
 .sheet::after { right: 14px; transform: rotate(6deg); --tape: #9cc3e4; }
 .w-stage { padding: 12px 8px 8px; }
 .writer-canvas { box-shadow: 0 6px 0 var(--ink); }
-.bubble { position: relative; }
+.bubble { position: relative; text-wrap: balance; }
 .w-label { color: var(--cat-ink); }
 
 /* 橫向：右側資訊與按鈕一起置中 */
