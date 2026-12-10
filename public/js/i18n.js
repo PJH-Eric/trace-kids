@@ -82,6 +82,7 @@
     'save.fail': '這台裝置不能存進度，這次寫的星星不會留下來',
     'pic.apple': '蘋果', 'pic.ball': '球', 'pic.cat': '貓', 'pic.dog': '狗', 'pic.egg': '蛋',
     'pic.fish': '魚', 'pic.hat': '帽子', 'pic.sun': '太陽', 'pic.cup': '杯子', 'pic.bee': '蜜蜂',
+    'pic.ant': '螞蟻', 'pic.bag': '包包', 'pic.bear': '熊', 'pic.bed': '床', 'pic.bird': '鳥', 'pic.boat': '船', 'pic.book': '書', 'pic.box': '箱子', 'pic.bus': '公車', 'pic.cake': '蛋糕', 'pic.car': '汽車', 'pic.cow': '乳牛', 'pic.duck': '鴨子', 'pic.eye': '眼睛', 'pic.fox': '狐狸', 'pic.frog': '青蛙', 'pic.key': '鑰匙', 'pic.kite': '風箏', 'pic.leaf': '葉子', 'pic.lion': '獅子', 'pic.milk': '牛奶', 'pic.moon': '月亮', 'pic.owl': '貓頭鷹', 'pic.pen': '筆', 'pic.pig': '豬', 'pic.sock': '襪子', 'pic.star': '星星', 'pic.tree': '樹', 'pic.van': '廂型車', 'pic.zebra': '斑馬',
   };
 
   const en = {
@@ -162,6 +163,7 @@
     'save.fail': 'This device can\'t save progress, so stars from now won\'t be kept',
     'pic.apple': 'apple', 'pic.ball': 'ball', 'pic.cat': 'cat', 'pic.dog': 'dog', 'pic.egg': 'egg',
     'pic.fish': 'fish', 'pic.hat': 'hat', 'pic.sun': 'sun', 'pic.cup': 'cup', 'pic.bee': 'bee',
+    'pic.ant': 'ant', 'pic.bag': 'bag', 'pic.bear': 'bear', 'pic.bed': 'bed', 'pic.bird': 'bird', 'pic.boat': 'boat', 'pic.book': 'book', 'pic.box': 'box', 'pic.bus': 'bus', 'pic.cake': 'cake', 'pic.car': 'car', 'pic.cow': 'cow', 'pic.duck': 'duck', 'pic.eye': 'eye', 'pic.fox': 'fox', 'pic.frog': 'frog', 'pic.key': 'key', 'pic.kite': 'kite', 'pic.leaf': 'leaf', 'pic.lion': 'lion', 'pic.milk': 'milk', 'pic.moon': 'moon', 'pic.owl': 'owl', 'pic.pen': 'pen', 'pic.pig': 'pig', 'pic.sock': 'sock', 'pic.star': 'star', 'pic.tree': 'tree', 'pic.van': 'van', 'pic.zebra': 'zebra',
   };
 
   return { 'zh-Hant': zhHant, en };

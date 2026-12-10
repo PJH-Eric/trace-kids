@@ -48,7 +48,8 @@ test('題目 id 唯一，數量符合規劃', () => {
   const ids = C.categories.flatMap((c) => c.items.map((i) => i.id));
   assert.strictEqual(new Set(ids).size, ids.length);
   const n = Object.fromEntries(C.categories.map((c) => [c.id, c.items.length]));
-  assert.deepStrictEqual(n, { zhuyin: 37, spell: 16, digit: 10, letter: 26, hanzi: 22, word: 10 });
+  assert.deepStrictEqual(n, { zhuyin: 37, spell: 64, digit: 10, letter: 26, hanzi: 44, word: 40 });
+  for (const it of Object.values(C.byId)) if (it.pic) assert.ok(new RegExp("\\b" + it.pic + ": svg\\(").test(require('fs').readFileSync(require('path').join(__dirname, '../public/js/pics.js'), 'utf8')), '缺少配圖 ' + it.pic);
 });
 
 test('判定：沿著寫、稍微抖動、偏一點都算過', () => {
