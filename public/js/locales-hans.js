@@ -32,7 +32,7 @@
     "write.canvas": "描写区：写「{ch}」，第 {n} 笔，共 {total} 笔",
     "msg.start": "从绿色圆点开始，跟着箭头写",
     "msg.startNine": "从绿点绕一圈，再往下收尾",
-    "msg.startTu": "从绿点开始，沿箭头描写",
+    "msg.startZhuyinGuide": "从绿点开始，沿箭头描写",
     "msg.next": "很好！接着写第 {n} 笔",
     "msg.glyphDone": "写好「{ch}」了！下一个",
     "msg.off": "差一点点，沿着淡淡的线再写一次",

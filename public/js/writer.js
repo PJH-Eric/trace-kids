@@ -180,8 +180,8 @@
       const strokes = strokesAt(i);
       const isCur = !multi() || i === session.gi;
       const doneN = session.done || (multi() && i < session.gi) ? strokes.length : isCur ? session.si : 0;
-      // ㄊ 的筆畫交會較近，縮小引導標記以露出筆形。
-      const compactGuide = glyph === 'ㄊ';
+      // 在折筆或筆畫靠得較近的符號上縮小標記，讓筆形看得清楚。
+      const compactGuide = TKGlyphs[glyph].compactGuide;
       const gs = Math.min(2.4, 100 / slotAt(i).s) * (compactGuide ? 0.82 : 1);
       inSlot(i, () => {
         strokes.forEach((s) => line(s, compactGuide ? 7.5 : 9, GHOST));
@@ -195,7 +195,7 @@
         const len = P.length(cur);
         line(cur, 13 * Math.sqrt(gs), HALO);
         dash([2.6 * gs, 2.6 * gs]); line(cur, 1.4 * gs, GUIDE); dash([]);
-        // 9 的起點與圈尾靠得很近，ㄊ 也需要在交會處為方向箭頭留空間。
+        // 拉開 9 的圈尾與折筆符號的方向箭頭。
         const spacing = glyph === '9' ? 50 : compactGuide ? 31 : 26;
         const step = spacing * Math.max(1, gs * 0.7);
         if (len > 14) {
