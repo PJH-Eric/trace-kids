@@ -194,10 +194,12 @@
   }
 
   /* ---------- 描寫畫面 ---------- */
+  const startHints = { 'dg-9': 'msg.startNine', 'zy-ㄊ': 'msg.startTu' };
+
   function renderWrite(fresh) {
     const it = C.byId[view.item];
     const cat = catOf(it.cat);
-    const startHint = it.id === 'dg-9' ? 'msg.startNine' : 'msg.start';
+    const startHint = startHints[it.id] || 'msg.start';
     setTop(t(cat.titleKey), { label: t('write.back'), go: back });
     let session, runId, prevMsg = null;
     if (writerCtx && writerCtx.item === it && !fresh) { session = writerCtx.session; runId = writerCtx.runId; prevMsg = writerCtx.msgKey; }
@@ -221,7 +223,7 @@
     const demoBtn = btn('btn-tool c-' + cat.color, [icon('demo'), h('span', {}, t('write.demo'))], () => doDemo());
     const redoBtn = btn('btn-tool', [icon('redo'), h('span', {}, t('write.redo'))], () => doRedo());
     const tools = h('div', { class: 'w-tools' }, demoBtn, redoBtn);
-    const wrap = h('div', { class: 'write c-' + cat.color + ' layout-' + variants[0].kind }, info, stage, tools);
+    const wrap = h('div', { class: 'write c-' + cat.color + ' layout-' + variants[0].kind, 'data-item': it.id }, info, stage, tools);
     $screen.append(wrap);
 
     const writer = TKWriter.create(stage, {

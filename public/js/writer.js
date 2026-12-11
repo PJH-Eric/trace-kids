@@ -176,12 +176,15 @@
     const curGi = () => (multi() ? session.gi : 0);
 
     function drawGlyph(i, now) {
+      const glyph = glyphAt(i);
       const strokes = strokesAt(i);
       const isCur = !multi() || i === session.gi;
       const doneN = session.done || (multi() && i < session.gi) ? strokes.length : isCur ? session.si : 0;
-      const gs = Math.min(2.4, 100 / slotAt(i).s); // 引導記號在小格子裡不跟著縮小
+      // ㄊ 的筆畫交會較近，縮小引導標記以露出筆形。
+      const compactGuide = glyph === 'ㄊ';
+      const gs = Math.min(2.4, 100 / slotAt(i).s) * (compactGuide ? 0.82 : 1);
       inSlot(i, () => {
-        strokes.forEach((s) => line(s, 9, GHOST));
+        strokes.forEach((s) => line(s, compactGuide ? 7.5 : 9, GHOST));
         for (let j = 0; j < doneN; j++) crayon(strokes[j], 7.5, color);
         if (flash && flash.gi === i) {
           const f = (now - flash.t0) / 650;
@@ -192,8 +195,9 @@
         const len = P.length(cur);
         line(cur, 13 * Math.sqrt(gs), HALO);
         dash([2.6 * gs, 2.6 * gs]); line(cur, 1.4 * gs, GUIDE); dash([]);
-        // 9 的起點與圈尾很接近，拉開方向箭頭以免在交會處擠在一起。
-        const step = (glyphAt(i) === '9' ? 50 : 26) * Math.max(1, gs * 0.7);
+        // 9 的起點與圈尾靠得很近，ㄊ 也需要在交會處為方向箭頭留空間。
+        const spacing = glyph === '9' ? 50 : compactGuide ? 31 : 26;
+        const step = spacing * Math.max(1, gs * 0.7);
         if (len > 14) {
           for (let d = step; d < len - 10; d += step) { const p = pointAt(cur, d / len); chevron(p.x, p.y, p.a, 2.2 * gs, GUIDE); }
           const e = pointAt(cur, 1); chevron(e.x, e.y, e.a, 3.4 * gs, '#a3824a');

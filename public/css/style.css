@@ -216,6 +216,12 @@ body.tools-up .tb-tools { position: relative; z-index: 60; }
 .w-hint { font-family: var(--kai); font-size: 52px; font-weight: 400; line-height: 1; padding: 4px 10px; border: 2px solid var(--margin); border-radius: 6px; background: var(--paper-2); }
 .w-label { font-family: var(--kai); font-size: clamp(38px, min(8vw, 9vh), 65px); line-height: 1.1; font-weight: 400; letter-spacing: .04em; color: var(--cat-ink); }
 .w-label.latin { font-family: var(--latin); font-weight: 700; letter-spacing: .01em; font-size: clamp(34px, min(7vw, 8vh), 56px); }
+.write[data-item="zy-ㄊ"] .w-label {
+  display: grid; place-items: center; width: 1.3em; aspect-ratio: 1; letter-spacing: 0;
+  border: 1px solid var(--margin); border-radius: 10px; background-color: var(--paper-2);
+  background-image: linear-gradient(transparent calc(50% - .5px), #f1d3cc calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(90deg, transparent calc(50% - .5px), #f1d3cc calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+}
 .btn-say { min-width: 48px; min-height: 48px; padding: 6px 12px; box-shadow: none; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .chip {
@@ -230,6 +236,14 @@ body.tools-up .tb-tools { position: relative; z-index: 60; }
 .stroke-dots .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #94836a; background: var(--paper-2); }
 .stroke-dots .dot.on { background: var(--cat-ink); border-color: var(--cat-ink); }
 .stroke-dots .dot.cur { background: #3f9a3a; border-color: #326a35; }
+.write[data-item="zy-ㄊ"] .stroke-dots { counter-reset: stroke; }
+.write[data-item="zy-ㄊ"] .dot {
+  width: 22px; height: 22px; display: grid; place-items: center;
+  color: var(--ink-soft); font: 700 13px/1 var(--ui);
+}
+.write[data-item="zy-ㄊ"] .dot::before { counter-increment: stroke; content: counter(stroke); }
+.write[data-item="zy-ㄊ"] .dot:is(.on, .cur) { color: #fff; }
+.write[data-item="zy-ㄊ"] .dot.cur { background: #326a35; }
 .bubble {
   margin: 0; padding: 8px 13px; border: 1px solid #d6dfcd; border-radius: 11px; background: #ecf0e5;
   font-size: clamp(15px, 2.2vw, 19px); line-height: 1.35; text-align: center; text-wrap: balance;
@@ -430,6 +444,9 @@ body.tools-up .tb-tools { position: relative; z-index: 60; }
   .home-intro { gap: 9px; padding: 13px; }
   .intro-paper { width: 48px; margin-right: 2px; font-size: 36px; }
   .intro-copy h2 { font-size: 21px; }
+}
+@media (max-width: 350px) and (orientation: portrait) {
+  .write { row-gap: 8px; }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 5/4) {
   .topbar { padding-top: calc(4px + var(--sat)); padding-bottom: 4px; }

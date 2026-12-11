@@ -72,7 +72,7 @@ test('六類題目的朗讀與數字的中英文各有隨站音檔', () => {
 });
 
 test('判定：沿著寫、稍微抖動、偏一點都算過', () => {
-  for (const ch of ['ㄅ', '0', 'A', 'a', '人', 'S', '8', '9']) {
+  for (const ch of ['ㄅ', 'ㄊ', '0', 'A', 'a', '人', 'S', '8', '9']) {
     TR.strokesOf(ch).forEach((t, k) => {
       for (const opt of [{}, { wobble: 3 }, { dx: 6, dy: -5 }]) {
         const r = TR.judge(t, hand(t, opt));
