@@ -42,7 +42,12 @@
     姊: '姊妹', 奶: '牛奶', 好: '你好', 地: '土地', 喝: '喝水', 看: '看見',
     中: '中間', 少: '少量', 正: '正確', 了: '好了',
   };
-  const mandarin = (c) => ({ text: READING_WORDS[c] || c, lang: 'zh-TW' });
+  function mandarin(c) {
+    return { text: READING_WORDS[c] || c, lang: 'zh-TW', clip: `audio/mandarin/${c.codePointAt(0).toString(16)}.flac` };
+  }
+  function english(text, name = text) {
+    return { text, lang: 'en-US', clip: `audio/english/${name}.mp3` };
+  }
   const DIGIT_ZH = '零一二三四五六七八九';
   const DIGIT_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
   const WORDS = ['apple', 'ball', 'cat', 'dog', 'egg', 'fish', 'hat', 'sun', 'cup', 'bee',
@@ -64,11 +69,15 @@
     },
     {
       id: 'digit', titleKey: 'cat.digit', color: 'leaf', sample: '123',
-      items: [...'0123456789'].map((d, i) => ({ id: 'dg-' + d, label: d, glyphs: [d], say: { text: DIGIT_ZH[i], lang: 'zh-TW', en: DIGIT_EN[i] } })),
+      items: [...'0123456789'].map((d, i) => ({
+        id: 'dg-' + d, label: d, glyphs: [d], say: { ...mandarin(DIGIT_ZH[i]), en: english(DIGIT_EN[i]) },
+      })),
     },
     {
       id: 'letter', titleKey: 'cat.letter', color: 'sky', sample: 'Aa',
-      items: [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((L) => ({ id: 'lt-' + L, label: L + L.toLowerCase(), glyphs: [L, L.toLowerCase()], say: { text: L, lang: 'en-US' } })),
+      items: [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((L) => ({
+        id: 'lt-' + L, label: L + L.toLowerCase(), glyphs: [L, L.toLowerCase()], say: english(L, `letter-${L.toLowerCase()}`),
+      })),
     },
     {
       id: 'hanzi', titleKey: 'cat.hanzi', color: 'grape', sample: '一二三',
@@ -76,7 +85,7 @@
     },
     {
       id: 'word', titleKey: 'cat.word', color: 'sun', sample: 'apple',
-      items: WORDS.map((w) => ({ id: 'wd-' + w, label: w, glyphs: [...w], pic: w, say: { text: w, lang: 'en-US' } })),
+      items: WORDS.map((w) => ({ id: 'wd-' + w, label: w, glyphs: [...w], pic: w, say: english(w) })),
     },
   ];
 

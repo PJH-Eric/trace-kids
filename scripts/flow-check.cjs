@@ -184,6 +184,42 @@ const msg = (page) => page.$eval('.bubble', (e) => e.textContent);
     await p3.ctx.close();
   });
 
+  await step('沒有裝置語音時，六種題型和英文數字仍可朗讀', async () => {
+    const offline = await openPage(env.browser, env.url);
+    try {
+      await offline.ctx.addInitScript(() => {
+        Object.defineProperty(window, 'speechSynthesis', { value: undefined });
+        window.playedClips = [];
+        const AudioElement = window.Audio;
+        window.Audio = function (url) {
+          const element = new AudioElement(url);
+          element.addEventListener('playing', () => window.playedClips.push(url));
+          return element;
+        };
+      });
+      const p = offline.page;
+      await p.reload();
+      const samples = [
+        ['zhuyin', 'zy-ㄅ'], ['spell', 'sp-地'], ['hanzi', 'hz-女'],
+        ['digit', 'dg-9'], ['letter', 'lt-A'], ['word', 'wd-apple'],
+      ];
+      for (const [cat, id] of samples) {
+        await goWrite(p, cat, id);
+        const clip = await p.evaluate((id) => TKContent.byId[id].say.clip, id);
+        await p.click('.btn-say');
+        await p.waitForFunction((clip) => window.playedClips.includes(clip), clip, { timeout: 4000 });
+      }
+      await p.click('.lang-btn');
+      await p.click('.lang-list li[data-code="en"]');
+      await goWrite(p, 'digit', 'dg-9');
+      await p.click('.btn-say');
+      await p.waitForFunction(() => window.playedClips.includes('audio/english/nine.mp3'), null, { timeout: 4000 });
+      assert.deepStrictEqual(offline.errors, []);
+    } finally {
+      await offline.ctx.close();
+    }
+  });
+
   await step('主控台沒有錯誤、沒有任何外部網路請求', async () => {
     assert.ok(errors.length === 0, errors.join(' | '));
   });

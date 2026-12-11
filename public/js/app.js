@@ -313,8 +313,7 @@
   }
 
   function sayParts(it) {
-    if (it.cat === 'digit' && lang === 'en') return { text: it.say.en, lang: 'en-US' };
-    if (it.cat === 'digit' && lang === 'zh-Hans') return { text: it.say.text, lang: 'zh-CN' };
+    if (it.cat === 'digit' && lang === 'en') return it.say.en;
     return it.say;
   }
   function canSay(it) { return settings.speech && TKSpeech.can(sayParts(it)); }
@@ -441,7 +440,7 @@
       if (writerCtx) writerCtx.sayBtn.hidden = !canSay(writerCtx.item);
     } });
     const speechNote = speechOk ? [t('set.speechNote') + ' ',
-      h('a', { href: 'audio/zhuyin/NOTICE.txt', target: '_blank', rel: 'noopener' }, t('set.zhuyinSource')),
+      h('a', { href: 'audio/NOTICE.txt', target: '_blank', rel: 'noopener' }, t('set.audioSource')),
     ] : t('set.speechNone');
     const hi = toggle({ checked: settings.hints, label: t('set.hints'), onChange: (v) => { settings.hints = v; save(); } });
     const row = (label, note, ctrl, key) => h('div', { class: 'set-row', 'data-set': key }, h('div', { class: 'set-text' }, h('span', { class: 'set-name' }, label), note ? h('span', { class: 'set-note' }, note) : null), ctrl);

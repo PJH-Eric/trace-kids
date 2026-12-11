@@ -62,7 +62,7 @@
     "set.volume": "{name}音量",
     "set.speech": "朗读",
     "set.speechNote": "写字时念出声音",
-    "set.zhuyinSource": "注音录音来源",
+    "set.audioSource": "朗读音档来源",
     "set.speechNone": "这台设备没有可用的语音",
     "set.hints": "提示动画",
     "set.hintsNote": "小手沿着笔画示范怎么写",

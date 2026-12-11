@@ -55,12 +55,19 @@ test('題目 id 唯一，數量符合規劃', () => {
   for (const it of Object.values(C.byId)) if (it.pic) assert.ok(new RegExp("\\b" + it.pic + ": svg\\(").test(pics), '缺少配圖 ' + it.pic);
 });
 
-test('37 個注音符號各自對應隨網站發佈的錄音', () => {
-  const items = C.categories.find((cat) => cat.id === 'zhuyin').items;
-  for (const { label, say } of items) {
-    const code = label.codePointAt(0).toString(16);
-    assert.strictEqual(say.clip, `audio/zhuyin/${code}.mp3`);
-    assert.ok(fs.statSync(path.join(__dirname, '../public', say.clip)).size > 0, `${label} 缺少音檔`);
+test('六類題目的朗讀與數字的中英文各有隨站音檔', () => {
+  for (const { id, label, cat, say } of Object.values(C.byId)) {
+    const clips = [say.clip];
+    if (cat === 'digit') {
+      assert.strictEqual(say.en.lang, 'en-US');
+      assert.notStrictEqual(say.en.clip, say.clip);
+      clips.push(say.en.clip);
+    }
+    if (cat === 'zhuyin') assert.strictEqual(say.clip, `audio/zhuyin/${label.codePointAt(0).toString(16)}.mp3`);
+    for (const clip of clips) {
+      assert.match(clip, /^audio\/(zhuyin|mandarin|english)\/[\w-]+\.(mp3|flac)$/);
+      assert.ok(fs.statSync(path.join(__dirname, '../public', clip)).size > 0, `${id} 缺少音檔`);
+    }
   }
 });
 

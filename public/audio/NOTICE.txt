@@ -1,0 +1,19 @@
+描描寫字本朗讀素材 / Trace & Write pronunciation audio
+
+注音符號錄音 / Zhuyin symbol recordings
+教育部《國語注音符號手冊》（數位版，2017）
+https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/deploy/index.html
+授權及轉檔資訊 / License and encoding information
+zhuyin/NOTICE.txt
+
+合成朗讀 / Synthesized speech
+國語字音（zf_001）與英文音檔（af_maple）使用 hexgrad 的 Kokoro-82M v1.1-zh 模型預先合成。
+The Mandarin (zf_001) and English (af_maple) clips were generated using hexgrad's Kokoro-82M v1.1-zh model.
+https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
+模型採 Apache License 2.0 / Model licensed under Apache License 2.0
+https://www.apache.org/licenses/LICENSE-2.0
+
+國語讀音參考 / Mandarin pronunciation reference
+中華民國教育部《國語辭典簡編本》，版本 2014_20260929。
+Ministry of Education, R.O.C. (Taiwan), Concised Mandarin Chinese Dictionary, version 2014_20260929.
+https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/dict_concised_download.html
