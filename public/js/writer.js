@@ -181,7 +181,7 @@
       const isCur = !multi() || i === session.gi;
       const doneN = session.done || (multi() && i < session.gi) ? strokes.length : isCur ? session.si : 0;
       // 在折筆或筆畫靠得較近的符號上縮小標記，讓筆形看得清楚。
-      const compactGuide = TKGlyphs[glyph].compactGuide;
+      const { compactGuide, guideWidth = 13 } = TKGlyphs[glyph];
       const gs = Math.min(2.4, 100 / slotAt(i).s) * (compactGuide ? 0.82 : 1);
       inSlot(i, () => {
         strokes.forEach((s) => line(s, compactGuide ? 7.5 : 9, GHOST));
@@ -193,7 +193,7 @@
         const cur = isCur && !session.done && !locked && !demo ? strokes[session.si] : null;
         if (!cur) return;
         const len = P.length(cur);
-        line(cur, 13 * Math.sqrt(gs), HALO);
+        line(cur, guideWidth * Math.sqrt(gs), HALO);
         dash([2.6 * gs, 2.6 * gs]); line(cur, 1.4 * gs, GUIDE); dash([]);
         // 拉開 9 的圈尾與折筆符號的方向箭頭。
         const spacing = glyph === '9' ? 50 : compactGuide ? 31 : 26;
