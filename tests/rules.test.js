@@ -58,6 +58,7 @@ test('題目 id 唯一，數量符合規劃', () => {
 test('六類題目的朗讀與數字的中英文各有隨站音檔', () => {
   for (const { id, label, cat, say } of Object.values(C.byId)) {
     const clips = [say.clip];
+    if (say.lang === 'zh-TW') assert.strictEqual([...say.text].length, 1, id + ' 備援應只唸單字音');
     if (cat === 'digit') {
       assert.strictEqual(say.en.lang, 'en-US');
       assert.notStrictEqual(say.en.clip, say.clip);

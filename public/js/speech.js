@@ -50,8 +50,7 @@
         active = utterance;
         utterance.voice = voice;
         utterance.lang = voice.lang;
-        utterance.rate = 0.8;
-        utterance.pitch = lang.startsWith('zh') ? 1 : 1.1;
+        utterance.rate = 0.9;
         utterance.onerror = () => {
           if (active !== utterance) return;
           active = null;

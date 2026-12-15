@@ -6,10 +6,19 @@ https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/deploy/index.htm
 授權及轉檔資訊 / License and encoding information
 zhuyin/NOTICE.txt
 
-合成朗讀 / Synthesized speech
-國語字音（zf_001）與英文音檔（af_maple）使用 hexgrad 的 Kokoro-82M v1.1-zh 模型預先合成。
-The Mandarin (zf_001) and English (af_maple) clips were generated using hexgrad's Kokoro-82M v1.1-zh model.
-https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
+國語單字錄音 / Mandarin recordings
+Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez.
+https://github.com/hugolpz/audio-cmn/
+https://creativecommons.org/licenses/by-sa/4.0/
+國語錄音經裁切、調整音量及轉檔，改作音檔沿用 CC BY-SA 4.0。
+「竹」截自「竹子」。竹、三、不、九、二、吃、地、工、牛、田、他、七、足取自 Yue Tan 的 HSK 錄音，其餘取自 Chen Wang 的音節錄音。
+The trimmed, volume-adjusted and transcoded Mandarin clips are licensed under CC BY-SA 4.0.
+
+英文合成朗讀 / Synthesized English speech
+英文音檔使用 Kokoro-82M v1.0（af_heart）依指定音標合成，截取目標字音並調整音量。
+English clips were generated with Kokoro-82M v1.0 (af_heart), trimmed and normalized.
+https://huggingface.co/hexgrad/Kokoro-82M
+https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
 模型採 Apache License 2.0 / Model licensed under Apache License 2.0
 https://www.apache.org/licenses/LICENSE-2.0
 

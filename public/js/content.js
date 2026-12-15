@@ -37,13 +37,10 @@
 
   const HANZI = '一二三四五六七八九十上下人入大天小口日目田白山石土工王中木米月火水心手牛毛子女力又立文了' +
     '不比少早正左右竹雨耳羊字';
-  /* 短詞讓合成引擎依題目預期的意思選讀音，避免把多音字單獨猜音。 */
-  const READING_WORDS = {
-    姊: '姊妹', 奶: '牛奶', 好: '你好', 地: '土地', 喝: '喝水', 看: '看見',
-    中: '中間', 少: '少量', 正: '正確', 了: '好了',
-  };
+  /* 裝置備援也只唸一個音節，用同音字避開容易誤讀的多音字。 */
+  const READING_HINTS = { 姊: '姐', 地: '弟', 了: '瞭' };
   function mandarin(c) {
-    return { text: READING_WORDS[c] || c, lang: 'zh-TW', clip: `audio/mandarin/${c.codePointAt(0).toString(16)}.flac` };
+    return { text: READING_HINTS[c] || c, lang: 'zh-TW', clip: `audio/mandarin/${c.codePointAt(0).toString(16)}.flac` };
   }
   function english(text, name = text) {
     return { text, lang: 'en-US', clip: `audio/english/${name}.mp3` };
