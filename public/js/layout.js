@@ -1,6 +1,6 @@
 /* layout.js — 畫布版面：每個要寫的字放在哪個格子（slot）。
  * 預設：一次一個字，佔滿 100×100 的格子。
- * 英文單字：字母排在四線格上由左往右；畫面窄時可分兩行（variants 由畫布依可用空間挑最大者）。
+ * 英文單字：字母排在四線格上由左往右，依可用寬度縮放。
  * 國字注音：像國語作業簿，左邊國字田字格（參考用），右邊直排注音格，聲調在最後一個符號右側；
  *           所有注音同時在畫面上，寫完的留在格子裡。座標單位與 glyph 相同（100＝一格）。 */
 (function (root, factory) {
@@ -15,12 +15,12 @@
   }
 
   /** glyphs：例如 ['ㄅ','ㄚ','ˋ']；hint：國字。 */
-  function spell(glyphs, hint) {
+  function spell(glyphs, hint, charSize = 60) {
     const syms = glyphs.filter((g) => !TONES.includes(g));
     const n = syms.length;
     const H = 100, top = 4;
     const s = Math.min(44, (H - top * 2) / n);          // 注音格大小
-    const colX = 70;
+    const colX = charSize + 10;
     const colY = (H - n * s) / 2;
     const t = s * 0.62;                                   // 聲調格大小
     const hasTone = glyphs.length > n;
@@ -38,7 +38,7 @@
     }
     return {
       kind: 'spell', w: W, h: H, hint,
-      charBox: { x: 3, y: 20, s: 60 },
+      charBox: { x: 3, y: (H - charSize) / 2, s: charSize },
       column: { x: colX, y: colY, w: s, h: n * s, n },
       slots,
       slot: (i) => slots[i],
@@ -46,30 +46,20 @@
   }
 
   const STEP = 62; // 相鄰字母的間距（字母本身約佔格子中間 28～72）
-  function word(glyphs, rows) {
-    const n = glyphs.length;
-    const per = Math.ceil(n / rows);
-    const W = STEP * (per - 1) + 100;
-    const slots = glyphs.map((g, i) => {
-      const r = Math.floor(i / per), c = i % per;
-      const rowN = Math.min(per, n - r * per);
-      const pad = (W - (STEP * (rowN - 1) + 100)) / 2;   // 最後一行置中
-      return { x: pad + c * STEP, y: r * 100, s: 100, row: r };
-    });
-    return { kind: 'word', w: W, h: 100 * rows, rows, slots, slot: (i) => slots[i] };
+  function word(glyphs) {
+    const w = STEP * (glyphs.length - 1) + 100;
+    const slots = glyphs.map((_, i) => ({ x: i * STEP, y: 0, s: 100, row: 0 }));
+    return { kind: 'word', w, h: 100, rows: 1, slots, slot: (i) => slots[i] };
   }
 
-  /** 回傳可選的版面（一個以上）；畫布依可用寬高挑字最大的那個。 */
   function variantsFor(item) {
-    if (item.cat === 'spell') return [spell(item.glyphs, item.hint)];
-    if (item.cat === 'word') return item.glyphs.length > 3 ? [word(item.glyphs, 1), word(item.glyphs, 2)] : [word(item.glyphs, 1)];
+    if (item.cat === 'spell') return [spell(item.glyphs, item.hint), spell(item.glyphs, item.hint, 36)];
+    if (item.cat === 'word') return [word(item.glyphs)];
     return [single()];
   }
 
-  /** 挑版面：第一個（例如單字排一行）只要格子夠大（≥ minSlotPx）就用它，否則挑字最大的。 */
-  function choose(variants, availW, availH, minSlotPx = 150) {
-    const k0 = Math.min(availW / variants[0].w, availH / variants[0].h);
-    if (k0 * 100 >= minSlotPx) return { layout: variants[0], k: k0 };
+  // 優先放大書寫格，大小相同時保留較大的國字提示。
+  function choose(variants, availW, availH) {
     let best = variants[0], bk = -1;
     for (const v of variants) {
       const k = Math.min(availW / v.w, availH / v.h);

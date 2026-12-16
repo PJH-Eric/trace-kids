@@ -39,7 +39,7 @@
     function resize() {
       const r0 = host.getBoundingClientRect();
       if (r0.width < 10 || r0.height < 10) return;
-      const r = { width: r0.width - 16, height: r0.height - 20 }; // 留給外框陰影與紙膠帶
+      const r = { width: r0.width - 8, height: Math.max(1, r0.height - 14) }; // 留給外框陰影與紙膠帶
       const pick = TKLayout.choose(variants, r.width, r.height);
       dpr = Math.min(3, root.devicePixelRatio || 1);
       const w = Math.floor(pick.layout.w * pick.k), h = Math.floor(pick.layout.h * pick.k);
