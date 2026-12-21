@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/rules.test.js tests/i18n.test.js",
+    "test": "node --test tests/rules.test.js tests/i18n.test.js && node tests/seo.js",
     "check:flow": "node scripts/flow-check.cjs",
     "check:rwd": "node scripts/rwd-audit.cjs",
     "glyph:sheet": "node scripts/glyph-sheet.cjs",

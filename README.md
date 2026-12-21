@@ -13,6 +13,8 @@
 
 純單機、零後端。教材與注音錄音隨網站提供，可在本機執行。
 
+正式入口為 https://pjh-eric.github.io/trace-kids/，推送 `main` 會自動建置並部署 GitHub Pages。Vercel 入口 https://trace-kids.vercel.app/ 也會同步從 `main` 部署。兩個網站使用相同教材與 SEO 設定，GitHub Pages 為 canonical 網址，共用 GA4 統計在此正式入口啟用。
+
 ## 玩法
 
 - 一次只亮一筆：綠色圓點是起點、箭頭是方向，淡黃色是要寫的範圍；開啟「提示動畫」時會有一隻小手沿著筆畫示範方向，示範時也由小手帶著寫。

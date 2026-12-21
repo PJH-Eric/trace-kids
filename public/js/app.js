@@ -35,6 +35,8 @@
     return normLang((navigator.languages || [navigator.language])[0]) === 'zh-Hans' ? 'zh-Hans' : 'zh-Hant';
   }
   let lang = initialLang();
+  window.I18N = { get lang() { return lang; } };
+
   function t(key, p) {
     let s = DICTS[lang][key];
     if (s == null) { console.warn('缺少翻譯', lang, key); s = DICTS['zh-Hant'][key] || key; }
@@ -97,11 +99,16 @@
   function setLang(code) {
     lang = code;
     store.saveLang(code);
-    document.documentElement.lang = code;
-    document.title = t('app.title');
+    updateMetadata();
     buildTools();
     render(false);
     refreshOpenModal();
+  }
+
+  function updateMetadata() {
+    document.documentElement.lang = lang;
+    document.title = t('meta.title');
+    document.querySelector('meta[name="description"]').content = t('meta.desc');
   }
 
   /* ---------- 導覽（配合瀏覽器返回鍵） ---------- */
@@ -203,7 +210,11 @@
     setTop(t(cat.titleKey), { label: t('write.back'), go: back });
     let session, runId, prevMsg = null;
     if (writerCtx && writerCtx.item === it && !fresh) { session = writerCtx.session; runId = writerCtx.runId; prevMsg = writerCtx.msgKey; }
-    else { session = TKTrace.createSession(it); runId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+    else {
+      session = TKTrace.createSession(it);
+      runId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      window.GameAnalytics?.start({ mode: 'solo', players: 1, variant: cat.id }, runId);
+    }
     if (writerCtx) { writerCtx.writer.destroy(); writerCtx = null; TKSpeech.stop(); }
 
     const sayBtn = btn('btn-say', [icon('speak'), h('span', { class: 'btn-label' }, t('write.say'))], () => sayItem(it, true), { 'aria-label': t('write.say') });
@@ -300,6 +311,7 @@
     }
     function showDone() {
       if (!writerCtx || writerCtx.writer !== writer) return;
+      window.GameAnalytics?.end({ result: 'complete' }, runId);
       const rec = store.recordDone(it.id, session.stars, runId);
       if (!rec.saved) toast(t('save.fail'));
       openDone(it, session.stars, rec);
@@ -498,8 +510,7 @@
   }
 
   /* ---------- 啟動 ---------- */
-  document.documentElement.lang = lang;
-  document.title = t('app.title');
+  updateMetadata();
   buildTools();
   try { history.replaceState({ tk: true, name: 'home', depth: 0 }, ''); } catch (e) { /* 忽略 */ }
   render(true);

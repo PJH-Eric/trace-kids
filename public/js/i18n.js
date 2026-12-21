@@ -6,6 +6,8 @@
   'use strict';
   const zhHant = {
     'app.title': '描描寫字本',
+    'meta.title': '描描寫字本｜幼兒引導式寫字練習',
+    'meta.desc': '給幼兒園小朋友的引導式描寫小遊戲：注音符號、國字注音、數字、英文字母、簡單國字與英文單字，跟著綠點和箭頭一筆一筆寫。純單機、不用註冊。',
     'app.tagline': '跟著綠點和箭頭，一筆一筆寫寫看',
     'home.choose': '今天想寫什麼？',
     'cat.zhuyin': '注音符號',
@@ -95,6 +97,8 @@
 
   const en = {
     'app.title': 'Trace & Write',
+    'meta.title': 'Trace & Write | Guided Handwriting for Kids',
+    'meta.desc': 'Practise Zhuyin, Chinese characters, numbers, English letters and words by following the green dot and arrows. Play for free without registration.',
     'app.tagline': 'Follow the green dot and arrows, one stroke at a time',
     'home.choose': 'What will you write today?',
     'cat.zhuyin': 'Zhuyin',
