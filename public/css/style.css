@@ -389,7 +389,7 @@ body.tools-up .tb-tools { position: relative; z-index: 60; }
 .done-line.strong { color: var(--ink); font-size: 19px; }
 .done-sticker { margin: 4px 0; display: flex; align-items: center; gap: 12px; font-size: 20px; }
 .done-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 10px; }
-.done-actions [data-act="next"], .done-actions [data-act="home"] { grid-column: 1 / -1; }
+.done-actions [data-act="next"], .done-actions [data-act="restart"], .done-actions [data-act="home"] { grid-column: 1 / -1; }
 .finish[data-result-share] .result-share button.result-share-trigger:not(.tk) {
   background: var(--cat-ink) !important; border-color: var(--cat-ink) !important;
   box-shadow: var(--card-shadow); border-radius: var(--r); font-family: var(--ui);

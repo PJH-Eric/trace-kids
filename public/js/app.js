@@ -363,6 +363,8 @@
     const cat = catOf(it.cat);
     const idx = cat.items.indexOf(it);
     const next = cat.items[idx + 1];
+    const nextItem = next || cat.items[0];
+    const nextAction = next ? 'next' : 'restart';
     const prog = store.progress();
     const allDone = cat.items.every((x) => prog.items[x.id]);
     const titleId = 'done-title';
@@ -376,7 +378,9 @@
       rec.isNew ? h('p', { class: 'done-sticker' }, sticker(it, cat, rec.best, true), h('span', {}, t('done.sticker'))) : null,
       allDone && !next ? h('p', { class: 'done-line strong' }, t('done.allDone')) : null,
       h('div', { class: 'done-actions' },
-        next ? btn('btn-primary c-' + cat.color, t('done.next'), () => { closeDoneThen(() => go({ name: 'write', cat: cat.id, item: next.id }, 'replace')); }, { 'data-act': 'next' }) : null,
+        btn('btn-primary c-' + cat.color, next ? t('done.next') : t('done.restart'), () => {
+          closeDoneThen(() => go({ name: 'write', cat: cat.id, item: nextItem.id }, 'replace'));
+        }, { 'data-act': nextAction }),
         btn('btn-soft', t('done.again'), () => { closeDoneThen(() => go({ name: 'write', cat: cat.id, item: it.id }, 'replace')); }, { 'data-act': 'again' }),
         btn('btn-soft', t('done.list'), () => { closeDoneThen(back); }, { 'data-act': 'list' }),
         btn('btn-soft', t('done.home'), () => { closeDoneThen(home); }, { 'data-act': 'home' })));
@@ -385,7 +389,7 @@
     for (let i = 0; i < stars; i++) setTimeout(() => TKSound.play('star'), 500 + i * 250);
     const completedWriter = writerCtx;
     setTimeout(() => { if (writerCtx === completedWriter) sayItem(it, false); }, 400);
-    doneModal = openModal(scrollArea(panel, 'modal-scroll'), { labelledBy: titleId, initial: next ? '[data-act="next"]' : '[data-act="again"]', sticky: true, noHistory: true, cls: 'done-back', onClose: () => { doneModal = null; } });
+    doneModal = openModal(scrollArea(panel, 'modal-scroll'), { labelledBy: titleId, initial: `[data-act="${nextAction}"]`, sticky: true, noHistory: true, cls: 'done-back', onClose: () => { doneModal = null; } });
   }
   /* 三顆星：灑一陣蠟筆彩紙（減少動態時不播） */
   function confetti() {

@@ -51,6 +51,7 @@
     "done.best": "最好纪录 {n} 颗星",
     "done.sticker": "得到一张新贴纸！",
     "done.next": "下一个",
+    "done.restart": "从头来过",
     "done.again": "再写一次",
     "done.list": "回到列表",
     "done.home": "回到首页",

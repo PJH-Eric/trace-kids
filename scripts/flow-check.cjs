@@ -84,6 +84,7 @@ const msg = (page) => page.$eval('.bubble', (e) => e.textContent);
     assert.ok(await page.$eval('#app', (a) => a.hasAttribute('inert')));
     assert.ok(await page.$('.done-sticker'));
     assert.strictEqual(await page.$$eval('.finish .big-star.on', (s) => s.length), 2);
+    assert.strictEqual(await page.locator('[data-act="restart"]').count(), 0);
     const focusInDone = await page.evaluate(() => !!document.activeElement.closest('.finish'));
     assert.ok(focusInDone, '焦點應在結算內');
   });
@@ -163,6 +164,32 @@ const msg = (page) => page.$eval('.bubble', (e) => e.textContent);
     await page.click('[data-act="again"]');
     await page.waitForSelector('.finish', { state: 'detached' });
     assert.strictEqual(await page.evaluate(() => TKApp.view.item + ':' + TKApp.session.si + ':' + TKApp.session.done), 'zy-ㄆ:0:false');
+  });
+
+  await step('六種分類的最後一題結算可從頭來過並保留取得的進度', async () => {
+    const loop = await openPage(env.browser, env.url);
+    try {
+      const p = loop.page;
+      const categories = await p.evaluate(() => TKContent.categories.map((cat) => ({
+        id: cat.id, first: cat.items[0].id, last: cat.items.at(-1).id,
+      })));
+      assert.strictEqual(categories.length, 6);
+      for (const cat of categories) {
+        await goWrite(p, cat.id, cat.last);
+        await writeItem(p);
+        await p.locator('.finish').waitFor();
+        const restart = p.locator('[data-act="restart"]');
+        assert.strictEqual(await restart.textContent(), '從頭來過');
+        assert.strictEqual(await p.locator('[data-act="next"]').count(), 0);
+        const before = await p.evaluate((id) => TKApp.store.progress().items[id], cat.last);
+        assert.ok(before?.best >= 1);
+        await restart.click();
+        await p.waitForFunction((id) => TKApp.view.item === id && !TKApp.session.done, cat.first);
+        assert.strictEqual(await p.evaluate(() => TKApp.session.si), 0);
+        assert.deepStrictEqual(await p.evaluate((id) => TKApp.store.progress().items[id], cat.last), before);
+      }
+      assert.deepStrictEqual(loop.errors, []);
+    } finally { await loop.ctx.close(); }
   });
 
   await step('瀏覽器返回鍵：描寫 → 列表 → 首頁；列表顯示星星', async () => {
