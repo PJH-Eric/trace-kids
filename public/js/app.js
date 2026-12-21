@@ -18,6 +18,7 @@
     { code: 'zh-Hans', name: '简中', short: '简' },
     { code: 'en', name: 'English', short: 'EN' },
   ];
+  const SHARED_LANG_KEY = 'game-island-lang';
   function normLang(l) {
     if (!l) return null;
     l = String(l).toLowerCase();
@@ -29,12 +30,26 @@
   function initialLang() {
     let q = null;
     try { q = normLang(new URLSearchParams(location.search).get('lang')); } catch (e) { /* 忽略 */ }
-    if (q) { store.saveLang(q); return q; }
-    const saved = normLang(store.lang());
+    if (q) return q;
+    let shared = null;
+    try { shared = normLang(window.localStorage.getItem(SHARED_LANG_KEY)); } catch (e) { /* 忽略 */ }
+    const saved = shared || normLang(store.lang());
     if (saved) return saved;
     return normLang((navigator.languages || [navigator.language])[0]) === 'zh-Hans' ? 'zh-Hans' : 'zh-Hant';
   }
+  function saveLang(code) {
+    store.saveLang(code);
+    try { window.localStorage.setItem(SHARED_LANG_KEY, code); } catch (e) { /* 忽略 */ }
+    try {
+      const url = new URL(location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', code);
+        history.replaceState(history.state, '', url);
+      }
+    } catch (e) { /* 忽略 */ }
+  }
   let lang = initialLang();
+  saveLang(lang);
   window.I18N = { get lang() { return lang; } };
 
   function t(key, p) {
@@ -98,7 +113,7 @@
 
   function setLang(code) {
     lang = code;
-    store.saveLang(code);
+    saveLang(code);
     updateMetadata();
     buildTools();
     render(false);
@@ -164,6 +179,9 @@
     });
     const total = Object.keys(prog.items).length;
     const body = h('div', { class: 'home' },
+      h('nav', { class: 'home-links', 'aria-label': t('home.links') },
+        LobbyLink.url ? h('a', { class: 'btn btn-lobby', id: 'lobby-link', href: LobbyLink.withLang(LobbyLink.url, lang) }, icon('back'), h('span', {}, t('home.lobby'))) : null,
+        h('a', { class: 'btn btn-sponsor', href: 'https://portaly.cc/pjh-eric/support', target: '_blank', rel: 'noopener noreferrer' }, icon('heart'), h('span', {}, t('home.sponsor')))),
       h('section', { class: 'home-intro' },
         h('div', { class: 'intro-copy' },
           h('h2', {}, t('home.choose')),
@@ -350,7 +368,7 @@
     const titleId = 'done-title';
     const starBox = h('div', { class: 'done-stars', role: 'img', 'aria-label': t('done.stars', { n: stars }) },
       [0, 1, 2].map((i) => h('span', { class: 'big-star' + (i < stars ? ' on' : ''), style: `--d:${i * 0.25}s`, html: star(i < stars) })));
-    const panel = h('div', { class: 'finish c-' + cat.color },
+    const panel = h('div', { class: 'finish c-' + cat.color, 'data-result-share': true },
       h('h2', { id: titleId, class: 'done-title' }, t('done.title')),
       h('div', { class: 'done-glyph' + (/^[a-z0-9]/i.test(it.label) ? ' latin' : '') }, it.hint ? h('span', { class: 'w-hint' }, it.hint) : null, it.label),
       starBox,

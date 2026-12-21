@@ -24,7 +24,11 @@ async function openPage(browser, url, { width = 1024, height = 768, touch = fals
   const errors = [];
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error' || (m.type() === 'warning' && /缺少翻譯/.test(m.text()))) errors.push(m.type() + ': ' + m.text()); });
-  page.on('request', (r) => { if (!r.url().startsWith(url)) errors.push('外部請求：' + r.url()); });
+  page.on('request', (r) => {
+    const requestUrl = r.url();
+    const localBlob = requestUrl.startsWith('blob:') && new URL(requestUrl).origin === new URL(url).origin;
+    if (!requestUrl.startsWith(url) && !localBlob) errors.push('外部請求：' + requestUrl);
+  });
   await page.goto(url);
   await page.waitForSelector('.cat-card');
   return { page, ctx, errors };

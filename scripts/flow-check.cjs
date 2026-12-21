@@ -1,6 +1,8 @@
 /* flow-check.cjs — 實際操作的整合檢查：用滑鼠沿筆畫描寫，走完整流程。node scripts/flow-check.cjs */
 'use strict';
 const assert = require('assert');
+const fs = require('node:fs');
+const path = require('node:path');
 const { start, openPage, traceStroke, writeItem, waitReady } = require('./lib.cjs');
 
 const results = [];
@@ -17,6 +19,28 @@ const msg = (page) => page.$eval('.bubble', (e) => e.textContent);
 (async () => {
   const env = await start();
   const { page, errors, ctx } = await openPage(env.browser, env.url, { seenHelp: false });
+
+  await step('共用大廳入口、贊助與語系偏好', async () => {
+    assert.strictEqual(await page.locator('#lobby-link').getAttribute('href'), 'https://pjh-eric.github.io/game-lobby/?lang=zh-Hant');
+    assert.strictEqual(await page.locator('.btn-sponsor').getAttribute('href'), 'https://portaly.cc/pjh-eric/support');
+    const other = await openPage(env.browser, env.url, { storage: { 'game-island-lang': 'en' } });
+    try {
+      const p = other.page;
+      assert.strictEqual(await p.evaluate(() => document.documentElement.lang), 'en');
+      await p.goto(env.url + '?lang=zh-Hant&lobby=' + encodeURIComponent('https://example.test/game-lobby/?from=trace'));
+      await p.click('.lang-btn');
+      await p.click('.lang-list li[data-code="zh-Hans"]');
+      assert.strictEqual(await p.evaluate(() => localStorage.getItem('game-island-lang')), 'zh-Hans');
+      assert.strictEqual(await p.evaluate(() => new URL(location.href).searchParams.get('lang')), 'zh-Hans');
+      assert.strictEqual(await p.locator('#lobby-link').getAttribute('href'), 'https://example.test/game-lobby/?from=trace&lang=zh-Hans');
+      await p.reload();
+      assert.strictEqual(await p.evaluate(() => document.documentElement.lang), 'zh-Hans');
+      await p.goto(env.url);
+      assert.strictEqual(await p.locator('#lobby-link').getAttribute('href'), 'https://example.test/game-lobby/?from=trace&lang=zh-Hans');
+      assert.strictEqual(await p.evaluate(() => LobbyLink.resolve('javascript:alert(1)', '', '', location.href).url), 'https://pjh-eric.github.io/game-lobby/');
+      assert.deepStrictEqual(other.errors, []);
+    } finally { await other.ctx.close(); }
+  });
 
   await step('首頁 → 分類 → 題目，第一次進入顯示「怎麼玩」', async () => {
     await page.click('.cat-card.c-tomato');
@@ -62,6 +86,63 @@ const msg = (page) => page.$eval('.bubble', (e) => e.textContent);
     assert.strictEqual(await page.$$eval('.finish .big-star.on', (s) => s.length), 2);
     const focusInDone = await page.evaluate(() => !!document.activeElement.closest('.finish'));
     assert.ok(focusInDone, '焦點應在結算內');
+  });
+
+  await step('分享結算圖片：產生 PNG、只分享圖片檔、關閉後回到結算', async () => {
+    await page.evaluate(() => {
+      window.sharedFiles = null;
+      Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+      Object.defineProperty(navigator, 'share', { configurable: true, value: async (data) => {
+        window.sharedFiles = { keys: Object.keys(data), files: data.files.map((f) => ({ type: f.type, size: f.size })) };
+      } });
+    });
+    const trigger = page.locator('.finish .result-share-trigger');
+    assert.strictEqual(await trigger.count(), 1);
+    await trigger.click();
+    const preview = page.locator('.result-share-image');
+    await preview.waitFor({ state: 'visible', timeout: 15000 });
+    const png = await preview.evaluate(async (img) => {
+      await img.decode();
+      const blob = await fetch(img.src).then((response) => response.blob());
+      return { type: blob.type, size: blob.size, width: img.naturalWidth, height: img.naturalHeight };
+    });
+    assert.strictEqual(png.type, 'image/png');
+    assert.ok(png.size > 1000 && png.width > 100 && png.height > 100);
+    const originalSize = page.viewportSize();
+    try {
+      for (const [width, height] of [[320, 568], [568, 320], [768, 1024], [1024, 768], [1440, 900]]) {
+        await page.setViewportSize({ width, height });
+        const dialog = page.locator('.result-share-dialog');
+        await page.waitForFunction(({ width, height }) => {
+          const el = document.querySelector('.result-share-dialog');
+          const box = el.getBoundingClientRect();
+          return innerWidth === width && innerHeight === height && box.x >= 0 && box.y >= 0 &&
+            box.right <= width + 1 && box.bottom <= height + 1 && el.scrollWidth <= el.clientWidth + 1;
+        }, { width, height }, { timeout: 5000 });
+        await page.locator('.result-share-image-download').scrollIntoViewIfNeeded();
+        assert.ok(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), `${width}x${height} 分享彈窗水平溢出`);
+      }
+    } catch (error) {
+      await page.keyboard.press('Escape');
+      throw error;
+    } finally {
+      await page.setViewportSize(originalSize);
+    }
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const screenshotDir = path.join(__dirname, '..', 'screenshots');
+    fs.mkdirSync(screenshotDir, { recursive: true });
+    await page.screenshot({ path: path.join(screenshotDir, 'share-preview.png') });
+    const downloading = page.waitForEvent('download');
+    await page.locator('.result-share-image-download').click();
+    const download = await downloading;
+    assert.match(download.suggestedFilename(), /\.png$/);
+    await page.locator('.result-share-image-send').click();
+    const shared = await page.evaluate(() => window.sharedFiles);
+    assert.deepStrictEqual(shared, { keys: ['files'], files: [{ type: 'image/png', size: png.size }] });
+    await page.keyboard.press('Escape');
+    await page.locator('.result-share-dialog-layer').waitFor({ state: 'detached' });
+    assert.ok(await trigger.evaluate((button) => document.activeElement === button));
+    assert.strictEqual(await page.locator('.finish').count(), 1);
   });
 
   await step('結算重複觸發不會重複記錄', async () => {

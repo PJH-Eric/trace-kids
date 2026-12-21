@@ -101,6 +101,7 @@
     gear: svg([0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<rect x="42" y="8" width="16" height="20" rx="4" fill="#fff6e0" transform="rotate(${a} 50 50)"/>`).join('') + '<circle cx="50" cy="50" r="27" fill="#fff6e0"/><circle cx="50" cy="50" r="10"/>'),
     globe: svg('<circle cx="50" cy="50" r="34"/><path d="M16 50h68M50 16c-16 18-16 50 0 68M50 16c16 18 16 50 0 68M22 32h56M22 68h56"/>'),
     back: svg('<path d="M60 20L30 50l30 30" stroke-width="9"/>'),
+    heart: svg('<path d="M50 83C40 74 15 55 15 34c0-20 25-28 35-9 10-19 35-11 35 9 0 21-25 40-35 49z" fill="#f5a197"/>'),
     speak: svg('<path d="M18 40h14l20-16v52L32 60H18z" fill="#fff6e0"/><path d="M64 36c8 8 8 20 0 28M74 26c14 14 14 34 0 48"/>'),
     demo: svg('<path d="M30 20l46 30-46 30z" fill="#fff6e0"/>'),
     redo: svg('<path d="M74 50a24 24 0 1 1-8-18" stroke-width="7"/><path d="M70 14v20H50" stroke-width="7"/>'),
