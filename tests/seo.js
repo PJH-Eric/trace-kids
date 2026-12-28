@@ -34,6 +34,14 @@ try {
   assert.ok(built.includes('name="twitter:card"'));
   const ld = JSON.parse(built.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld.url, cfg.siteUrl);
+  assert.equal(ld.description, cfg.description);
+  const { categories } = require('../public/js/content.js');
+  const total = categories.reduce((sum, cat) => sum + cat.items.length, 0);
+  assert.equal(ld.featureList.length, categories.length);
+  assert.deepStrictEqual(ld.inLanguage, ['zh-Hant', 'zh-Hans', 'en']);
+  for (const dict of [dicts['zh-Hant'], require('../public/js/locales-hans.js'), dicts.en]) {
+    assert.ok(dict['meta.desc'].includes(String(total)));
+  }
   if (cfg.ogImage) {
     assert.equal(ld.image, cfg.ogImage);
     assert.equal(ld.thumbnailUrl, cfg.ogImage);

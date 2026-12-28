@@ -6,8 +6,8 @@
   'use strict';
   const zhHant = {
     'app.title': '描描寫字本',
-    'meta.title': '描描寫字本｜幼兒引導式寫字練習',
-    'meta.desc': '給幼兒園小朋友的引導式描寫小遊戲：注音符號、國字注音、數字、英文字母、簡單國字與英文單字，跟著綠點和箭頭一筆一筆寫。純單機、不用註冊。',
+    'meta.title': '描描寫字本｜免費幼兒寫字練習・注音符號、國字與英文字母',
+    'meta.desc': '給幼兒園和小一孩子的免費線上寫字練習。跟著綠點和箭頭描寫 37 個注音符號，再練習 88 題國字注音與聲調。還有數字、英文字母、簡單國字和英文單字，共 269 題，免註冊。',
     'app.tagline': '跟著綠點和箭頭，一筆一筆寫寫看',
     'home.choose': '今天想寫什麼？',
     'cat.zhuyin': '注音符號',
@@ -101,8 +101,8 @@
 
   const en = {
     'app.title': 'Trace & Write',
-    'meta.title': 'Trace & Write | Guided Handwriting for Kids',
-    'meta.desc': 'Practise Zhuyin, Chinese characters, numbers, English letters and words by following the green dot and arrows. Play for free without registration.',
+    'meta.title': 'Trace & Write | Free Zhuyin and Handwriting Practice for Kids',
+    'meta.desc': 'Follow the green dot and arrows through 269 free tracing exercises for kids. Practise Zhuyin (Bopomofo), tone marks, Chinese characters, numbers, English letters and words. No sign-up needed.',
     'app.tagline': 'Follow the green dot and arrows, one stroke at a time',
     'home.choose': 'What will you write today?',
     'cat.zhuyin': 'Zhuyin',

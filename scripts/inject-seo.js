@@ -54,8 +54,10 @@ function inject(root, env = process.env) {
     .replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, () => '<title>' + esc(cfg.title) + '</title>');
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'WebApplication',
-    name: cfg.title.split('｜')[0], url: cfg.siteUrl, description: cfg.description,
-    applicationCategory: 'GameApplication', operatingSystem: 'Any', inLanguage: 'zh-Hant',
+    name: cfg.title.split('｜')[0], alternateName: 'Trace & Write', url: cfg.siteUrl, description: cfg.description,
+    applicationCategory: 'GameApplication', operatingSystem: 'Any', inLanguage: ['zh-Hant', 'zh-Hans', 'en'],
+    applicationSubCategory: '教育遊戲',
+    featureList: ['注音符號', '國字注音與聲調', '數字', '英文字母', '簡單國字', '英文單字'],
     genre: cfg.genre, offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' },
     image: cfg.ogImage || undefined, thumbnailUrl: cfg.ogImage || undefined,
     isPartOf: { '@type': 'WebSite', url: cfg.lobbyUrl }
